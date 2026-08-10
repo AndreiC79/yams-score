@@ -1,0 +1,2066 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Foaie de scor Yams / Yahtzee pentru 3–8 jucători, cu totaluri automate și reguli explicate simplu."
+    />
+    <title>Yams Night — Foaie de scor</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #17221f;
+        --ink-soft: #43514d;
+        --paper: #f3eee3;
+        --card: #fffdf8;
+        --card-warm: #faf4e8;
+        --line: #d8d0bf;
+        --line-strong: #bcb19d;
+        --pine: #173d38;
+        --pine-light: #285d56;
+        --amber: #d7782a;
+        --amber-soft: #f6dfc8;
+        --mint: #dbece5;
+        --danger: #ad3d31;
+        --danger-soft: #f8ded9;
+        --shadow: 0 20px 60px rgba(35, 47, 43, 0.13);
+        --radius-lg: 26px;
+        --radius-md: 17px;
+        --radius-sm: 11px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 7% 3%, rgba(215, 120, 42, 0.13), transparent 25rem),
+          radial-gradient(circle at 92% 16%, rgba(40, 93, 86, 0.14), transparent 30rem),
+          var(--paper);
+        font-family:
+          Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.5;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      button {
+        touch-action: manipulation;
+      }
+
+      .page-shell {
+        width: min(1520px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 76px;
+        gap: 20px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        color: var(--ink);
+        font-size: 0.88rem;
+        font-weight: 800;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      .brand-die {
+        position: relative;
+        width: 33px;
+        height: 33px;
+        flex: 0 0 33px;
+        border-radius: 9px;
+        background: var(--pine);
+        box-shadow: 0 7px 14px rgba(23, 61, 56, 0.23);
+      }
+
+      .brand-die::before,
+      .brand-die::after,
+      .brand-die span {
+        position: absolute;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #fff8e9;
+        content: "";
+      }
+
+      .brand-die::before {
+        top: 7px;
+        left: 7px;
+        box-shadow: 14px 14px 0 #fff8e9;
+      }
+
+      .brand-die::after {
+        top: 7px;
+        right: 7px;
+        box-shadow: -14px 14px 0 #fff8e9;
+      }
+
+      .brand-die span {
+        top: 14px;
+        left: 14px;
+      }
+
+      .topbar-link {
+        color: var(--pine);
+        font-size: 0.9rem;
+        font-weight: 750;
+        text-decoration: none;
+        border-bottom: 1px solid currentColor;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr);
+        gap: clamp(28px, 6vw, 90px);
+        align-items: end;
+        padding: 66px 0 58px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0 0 18px;
+        color: var(--pine-light);
+        font-size: 0.76rem;
+        font-weight: 850;
+        letter-spacing: 0.17em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        width: 29px;
+        height: 2px;
+        background: var(--amber);
+        content: "";
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        max-width: 900px;
+        margin-bottom: 22px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(3rem, 6.4vw, 6.8rem);
+        font-weight: 500;
+        letter-spacing: -0.055em;
+        line-height: 0.94;
+      }
+
+      .hero-copy {
+        max-width: 660px;
+        margin-bottom: 0;
+        color: var(--ink-soft);
+        font-size: clamp(1rem, 1.5vw, 1.2rem);
+      }
+
+      .hero-note {
+        position: relative;
+        padding: 30px;
+        overflow: hidden;
+        color: #fffaf0;
+        background: var(--pine);
+        border-radius: var(--radius-lg);
+        box-shadow: 0 22px 50px rgba(23, 61, 56, 0.22);
+      }
+
+      .hero-note::after {
+        position: absolute;
+        width: 180px;
+        height: 180px;
+        right: -90px;
+        bottom: -105px;
+        border: 36px solid rgba(255, 255, 255, 0.055);
+        border-radius: 50%;
+        content: "";
+      }
+
+      .hero-note-label {
+        margin-bottom: 16px;
+        color: #a9cec4;
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .hero-stats {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+
+      .hero-stat strong {
+        display: block;
+        margin-bottom: 2px;
+        color: #fffaf0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 2rem;
+        font-weight: 500;
+      }
+
+      .hero-stat span {
+        color: #bdd5cf;
+        font-size: 0.78rem;
+      }
+
+      .scorecard {
+        overflow: hidden;
+        background: var(--card);
+        border: 1px solid rgba(188, 177, 157, 0.7);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow);
+      }
+
+      .scorecard-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 25px 28px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .scorecard-title-wrap {
+        min-width: 0;
+      }
+
+      .scorecard-title-wrap h2 {
+        margin-bottom: 4px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(1.7rem, 3vw, 2.4rem);
+        font-weight: 500;
+        letter-spacing: -0.03em;
+      }
+
+      .save-status {
+        margin: 0;
+        color: var(--ink-soft);
+        font-size: 0.84rem;
+      }
+
+      .toolbar-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 9px;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 42px;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 9px 15px;
+        color: var(--ink);
+        background: transparent;
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        cursor: pointer;
+        font-size: 0.86rem;
+        font-weight: 760;
+        transition: 160ms ease;
+      }
+
+      .button:hover:not(:disabled) {
+        background: var(--card-warm);
+        border-color: var(--amber);
+        transform: translateY(-1px);
+      }
+
+      .button:focus-visible,
+      input:focus-visible,
+      summary:focus-visible,
+      a:focus-visible {
+        outline: 3px solid rgba(215, 120, 42, 0.35);
+        outline-offset: 2px;
+      }
+
+      .button.primary {
+        color: white;
+        background: var(--pine);
+        border-color: var(--pine);
+      }
+
+      .button.primary:hover:not(:disabled) {
+        color: white;
+        background: var(--pine-light);
+        border-color: var(--pine-light);
+      }
+
+      .button:disabled {
+        cursor: not-allowed;
+        opacity: 0.45;
+      }
+
+      .button-icon {
+        font-size: 1.12rem;
+        font-weight: 400;
+        line-height: 1;
+      }
+
+      .table-scroll {
+        max-width: 100%;
+        overflow-x: auto;
+        scrollbar-color: var(--line-strong) transparent;
+      }
+
+      table {
+        width: 100%;
+        min-width: 780px;
+        border-collapse: separate;
+        border-spacing: 0;
+      }
+
+      th,
+      td {
+        border-right: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+
+      th:last-child,
+      td:last-child {
+        border-right: 0;
+      }
+
+      tr:last-child th,
+      tr:last-child td {
+        border-bottom: 0;
+      }
+
+      thead th {
+        position: sticky;
+        top: 0;
+        z-index: 3;
+        min-width: 142px;
+        padding: 15px 12px 13px;
+        vertical-align: top;
+        background: #f8f2e7;
+      }
+
+      thead th:first-child {
+        left: 0;
+        z-index: 5;
+        width: 255px;
+        min-width: 255px;
+        padding: 19px 22px;
+        color: var(--ink-soft);
+        text-align: left;
+        font-size: 0.73rem;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      .player-head {
+        position: relative;
+        display: grid;
+        gap: 7px;
+      }
+
+      .player-name {
+        width: 100%;
+        min-width: 0;
+        padding: 5px 23px 5px 7px;
+        color: var(--ink);
+        background: transparent;
+        border: 0;
+        border-bottom: 1px dashed var(--line-strong);
+        border-radius: 0;
+        font-weight: 800;
+        text-align: center;
+      }
+
+      .remove-player {
+        position: absolute;
+        top: 3px;
+        right: 0;
+        width: 23px;
+        height: 23px;
+        padding: 0;
+        color: var(--ink-soft);
+        background: transparent;
+        border: 0;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 1.15rem;
+        line-height: 1;
+      }
+
+      .remove-player:hover {
+        color: var(--danger);
+        background: var(--danger-soft);
+      }
+
+      .player-live-total {
+        display: flex;
+        align-items: baseline;
+        justify-content: center;
+        gap: 5px;
+        color: var(--pine);
+      }
+
+      .player-live-total strong {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.35rem;
+        font-weight: 600;
+      }
+
+      .player-live-total span {
+        color: var(--ink-soft);
+        font-size: 0.68rem;
+        font-weight: 650;
+      }
+
+      .progress-track {
+        height: 4px;
+        overflow: hidden;
+        background: #dfd8ca;
+        border-radius: 999px;
+      }
+
+      .progress-track span {
+        display: block;
+        width: 0;
+        height: 100%;
+        background: var(--amber);
+        border-radius: inherit;
+        transition: width 220ms ease;
+      }
+
+      .progress-label {
+        color: var(--ink-soft);
+        font-size: 0.66rem;
+        font-weight: 650;
+        text-align: center;
+      }
+
+      thead th.is-leading {
+        background: #f6e8d6;
+        box-shadow: inset 0 4px 0 var(--amber);
+      }
+
+      .rank-chip {
+        position: absolute;
+        top: -9px;
+        left: 50%;
+        display: none;
+        padding: 2px 7px;
+        color: white;
+        background: var(--amber);
+        border-radius: 999px;
+        font-size: 0.58rem;
+        font-weight: 850;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        transform: translateX(-50%);
+      }
+
+      thead th.is-leading .rank-chip {
+        display: block;
+      }
+
+      tbody th {
+        position: sticky;
+        left: 0;
+        z-index: 2;
+        width: 255px;
+        min-width: 255px;
+        padding: 13px 22px;
+        background: var(--card);
+        text-align: left;
+      }
+
+      .category-name {
+        display: block;
+        margin-bottom: 2px;
+        font-size: 0.91rem;
+        font-weight: 780;
+      }
+
+      .category-hint {
+        display: block;
+        color: var(--ink-soft);
+        font-size: 0.7rem;
+        font-weight: 500;
+      }
+
+      tbody td {
+        min-width: 142px;
+        padding: 8px 12px;
+        background: var(--card);
+        text-align: center;
+      }
+
+      .section-row th,
+      .section-row td {
+        padding-top: 8px;
+        padding-bottom: 8px;
+        color: #f7f0e5;
+        background: var(--pine);
+        border-color: rgba(255, 255, 255, 0.12);
+      }
+
+      .section-row th {
+        z-index: 3;
+        font-size: 0.7rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .section-row td {
+        color: #afd0c7;
+        font-size: 0.69rem;
+        font-weight: 650;
+      }
+
+      .score-input {
+        width: 74px;
+        height: 41px;
+        padding: 4px 7px;
+        color: var(--ink);
+        background: #fbf8f1;
+        border: 1px solid var(--line-strong);
+        border-radius: 10px;
+        font-variant-numeric: tabular-nums;
+        font-weight: 800;
+        text-align: center;
+        transition: 150ms ease;
+      }
+
+      .score-input:hover {
+        border-color: var(--amber);
+      }
+
+      .score-input:not(:placeholder-shown) {
+        color: var(--pine);
+        background: var(--mint);
+        border-color: #9bbeb5;
+      }
+
+      .score-input.invalid {
+        color: var(--danger);
+        background: var(--danger-soft);
+        border-color: var(--danger);
+        box-shadow: 0 0 0 2px rgba(173, 61, 49, 0.11);
+      }
+
+      .score-input.just-updated {
+        animation: score-pop 260ms ease;
+      }
+
+      @keyframes score-pop {
+        50% {
+          transform: scale(1.06);
+        }
+      }
+
+      .summary-row th,
+      .summary-row td {
+        background: #f8f2e7;
+      }
+
+      .summary-row th {
+        color: var(--ink-soft);
+        font-size: 0.77rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .summary-value {
+        display: block;
+        color: var(--pine);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.16rem;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .summary-note {
+        display: block;
+        margin-top: 1px;
+        color: var(--ink-soft);
+        font-size: 0.62rem;
+      }
+
+      .bonus-earned {
+        color: var(--amber);
+      }
+
+      .grand-total-row th,
+      .grand-total-row td {
+        padding-top: 17px;
+        padding-bottom: 17px;
+        color: #fffaf0;
+        background: var(--ink);
+        border-color: rgba(255, 255, 255, 0.12);
+      }
+
+      .grand-total-row th {
+        z-index: 3;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.12rem;
+        font-weight: 500;
+      }
+
+      .grand-total-row .summary-value {
+        color: white;
+        font-size: 1.75rem;
+      }
+
+      .grand-total-row .summary-note {
+        color: #a9bbb6;
+      }
+
+      .scorecard-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 16px 28px;
+        color: var(--ink-soft);
+        background: #f8f2e7;
+        border-top: 1px solid var(--line);
+        font-size: 0.78rem;
+      }
+
+      .validation-status {
+        min-height: 1.2em;
+        margin: 0;
+      }
+
+      .validation-status.error {
+        color: var(--danger);
+        font-weight: 700;
+      }
+
+      .legend {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        white-space: nowrap;
+      }
+
+      .legend-swatch {
+        width: 13px;
+        height: 13px;
+        background: var(--mint);
+        border: 1px solid #9bbeb5;
+        border-radius: 4px;
+      }
+
+      .rules {
+        padding: 96px 0 80px;
+      }
+
+      .rules-heading {
+        display: grid;
+        grid-template-columns: minmax(0, 0.75fr) minmax(300px, 1.25fr);
+        gap: clamp(28px, 6vw, 90px);
+        align-items: end;
+        margin-bottom: 38px;
+      }
+
+      .rules-heading h2 {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2.4rem, 5vw, 5rem);
+        font-weight: 500;
+        letter-spacing: -0.045em;
+        line-height: 0.98;
+      }
+
+      .rules-heading p {
+        max-width: 650px;
+        margin-bottom: 3px;
+        color: var(--ink-soft);
+        font-size: 1rem;
+      }
+
+      .steps-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+
+      .step-card {
+        min-height: 210px;
+        padding: 24px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+      }
+
+      .step-number {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        margin-bottom: 28px;
+        place-items: center;
+        color: white;
+        background: var(--amber);
+        border-radius: 50%;
+        font-family: Georgia, "Times New Roman", serif;
+        font-weight: 700;
+      }
+
+      .step-card h3 {
+        margin-bottom: 8px;
+        font-size: 1rem;
+      }
+
+      .step-card p {
+        margin: 0;
+        color: var(--ink-soft);
+        font-size: 0.88rem;
+      }
+
+      .scoring-guide {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+        margin-top: 18px;
+      }
+
+      .guide-panel {
+        padding: clamp(24px, 4vw, 38px);
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+      }
+
+      .guide-panel.dark {
+        color: #fffaf0;
+        background: var(--pine);
+        border-color: var(--pine);
+      }
+
+      .guide-panel h3 {
+        margin-bottom: 7px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.75rem;
+        font-weight: 500;
+      }
+
+      .guide-intro {
+        margin-bottom: 24px;
+        color: var(--ink-soft);
+        font-size: 0.87rem;
+      }
+
+      .guide-panel.dark .guide-intro {
+        color: #b9d4cd;
+      }
+
+      .rule-list {
+        display: grid;
+        gap: 0;
+        margin: 0;
+      }
+
+      .rule-line {
+        display: grid;
+        grid-template-columns: minmax(120px, 0.8fr) minmax(0, 1.2fr);
+        gap: 18px;
+        padding: 13px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .guide-panel.dark .rule-line {
+        border-color: rgba(255, 255, 255, 0.13);
+      }
+
+      .rule-line dt {
+        font-size: 0.85rem;
+        font-weight: 800;
+      }
+
+      .rule-line dd {
+        margin: 0;
+        color: var(--ink-soft);
+        font-size: 0.83rem;
+      }
+
+      .guide-panel.dark .rule-line dd {
+        color: #b9d4cd;
+      }
+
+      .rule-note {
+        margin-top: 18px;
+        padding: 16px 18px;
+        color: #744012;
+        background: var(--amber-soft);
+        border-radius: var(--radius-sm);
+        font-size: 0.83rem;
+      }
+
+      .extras {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+        margin-top: 18px;
+      }
+
+      details {
+        overflow: hidden;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+      }
+
+      summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 20px 22px;
+        cursor: pointer;
+        font-weight: 800;
+        list-style: none;
+      }
+
+      summary::-webkit-details-marker {
+        display: none;
+      }
+
+      summary::after {
+        color: var(--amber);
+        content: "+";
+        font-size: 1.5rem;
+        font-weight: 500;
+      }
+
+      details[open] summary::after {
+        content: "−";
+      }
+
+      .detail-body {
+        padding: 0 22px 22px;
+        color: var(--ink-soft);
+        font-size: 0.88rem;
+      }
+
+      .detail-body p:last-child {
+        margin-bottom: 0;
+      }
+
+      .dice-example {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin: 16px 0;
+      }
+
+      .mini-die {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        color: var(--pine);
+        background: var(--card-warm);
+        border: 1px solid var(--line-strong);
+        border-radius: 9px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.05rem;
+        font-weight: 700;
+      }
+
+      .page-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 28px 0 42px;
+        color: var(--ink-soft);
+        border-top: 1px solid var(--line-strong);
+        font-size: 0.78rem;
+      }
+
+      dialog {
+        width: min(440px, calc(100% - 32px));
+        padding: 0;
+        color: var(--ink);
+        background: var(--card);
+        border: 0;
+        border-radius: 22px;
+        box-shadow: 0 28px 80px rgba(23, 34, 31, 0.35);
+      }
+
+      dialog::backdrop {
+        background: rgba(11, 25, 22, 0.62);
+        backdrop-filter: blur(4px);
+      }
+
+      .dialog-body {
+        padding: 30px;
+      }
+
+      .dialog-body h2 {
+        margin-bottom: 10px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 2rem;
+        font-weight: 500;
+      }
+
+      .dialog-body p {
+        color: var(--ink-soft);
+      }
+
+      .dialog-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 9px;
+        margin-top: 25px;
+      }
+
+      .toast {
+        position: fixed;
+        z-index: 20;
+        right: 22px;
+        bottom: 22px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        max-width: calc(100% - 44px);
+        padding: 14px 16px;
+        color: white;
+        background: var(--ink);
+        border-radius: 13px;
+        box-shadow: 0 18px 50px rgba(23, 34, 31, 0.3);
+        font-size: 0.84rem;
+        transform: translateY(120px);
+        opacity: 0;
+        pointer-events: none;
+        transition: 220ms ease;
+      }
+
+      .toast.show {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .toast button {
+        padding: 4px 0;
+        color: #f7b97f;
+        background: transparent;
+        border: 0;
+        cursor: pointer;
+        font-weight: 850;
+      }
+
+      .visually-hidden {
+        position: absolute !important;
+        width: 1px !important;
+        height: 1px !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+        clip: rect(0, 0, 0, 0) !important;
+        white-space: nowrap !important;
+        border: 0 !important;
+      }
+
+      @media (max-width: 980px) {
+        .hero,
+        .rules-heading {
+          grid-template-columns: 1fr;
+        }
+
+        .hero {
+          padding-top: 45px;
+        }
+
+        .hero-note {
+          max-width: 580px;
+        }
+
+        .steps-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .scoring-guide {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .page-shell {
+          width: min(100% - 20px, 1520px);
+        }
+
+        .topbar {
+          min-height: 64px;
+        }
+
+        .hero {
+          padding: 38px 0 42px;
+        }
+
+        h1 {
+          font-size: clamp(3.1rem, 15vw, 5.2rem);
+        }
+
+        .scorecard-toolbar {
+          align-items: flex-start;
+          flex-direction: column;
+          padding: 22px;
+        }
+
+        .toolbar-actions {
+          width: 100%;
+          justify-content: flex-start;
+        }
+
+        .scorecard-footer {
+          align-items: flex-start;
+          flex-direction: column;
+          padding: 15px 22px;
+        }
+
+        .rules {
+          padding: 70px 0 55px;
+        }
+
+        .steps-grid,
+        .extras {
+          grid-template-columns: 1fr;
+        }
+
+        .step-card {
+          min-height: 0;
+        }
+
+        .step-number {
+          margin-bottom: 18px;
+        }
+
+        .page-footer {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .topbar-link {
+          display: none;
+        }
+
+        .hero-note {
+          padding: 24px;
+        }
+
+        .hero-stats {
+          gap: 7px;
+        }
+
+        .hero-stat strong {
+          font-size: 1.65rem;
+        }
+
+        .button {
+          flex: 1 1 auto;
+        }
+
+        .rule-line {
+          grid-template-columns: 1fr;
+          gap: 4px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      @media print {
+        @page {
+          size: A4 landscape;
+          margin: 6mm;
+        }
+
+        html,
+        body {
+          width: 297mm;
+          height: 210mm;
+          margin: 0;
+          background: white;
+          color: #111;
+          print-color-adjust: exact;
+          -webkit-print-color-adjust: exact;
+        }
+
+        .topbar,
+        .hero,
+        .toolbar-actions,
+        .scorecard-footer,
+        .rules,
+        .page-footer,
+        .remove-player,
+        .toast,
+        dialog {
+          display: none !important;
+        }
+
+        .page-shell {
+          width: 100%;
+          max-width: none;
+          margin: 0;
+        }
+
+        .scorecard {
+          width: 285mm;
+          max-height: 198mm;
+          overflow: hidden;
+          border: 1px solid #222;
+          border-radius: 0;
+          box-shadow: none;
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+
+        .scorecard-toolbar {
+          min-height: 12mm;
+          padding: 1.5mm 3mm;
+          border-bottom-color: #222;
+        }
+
+        .scorecard-title-wrap h2 {
+          margin: 0;
+          color: #111;
+          font-size: 16pt;
+          line-height: 1;
+        }
+
+        .scorecard-title-wrap h2::after {
+          content: " — foaie de scor A4";
+          font-family: Inter, Arial, sans-serif;
+          font-size: 8pt;
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+        }
+
+        .save-status {
+          display: none;
+        }
+
+        .table-scroll {
+          overflow: visible;
+        }
+
+        table {
+          width: 100%;
+          min-width: 0;
+          table-layout: fixed;
+          font-size: 7.5pt;
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+
+        thead th,
+        tbody th {
+          position: static;
+        }
+
+        th,
+        td {
+          border-color: #333 !important;
+        }
+
+        thead th {
+          min-width: 0;
+          height: 12mm;
+          padding: 1mm;
+          color: #111;
+          background: white !important;
+        }
+
+        thead th:first-child,
+        tbody th {
+          width: 40mm;
+          min-width: 40mm;
+        }
+
+        thead th:first-child {
+          padding: 1.5mm 2mm;
+          font-size: 7pt;
+        }
+
+        .player-head {
+          display: block;
+        }
+
+        .player-name {
+          width: 92%;
+          height: 7mm;
+          padding: 0 1mm;
+          color: #111;
+          border-bottom: 1px solid #333;
+          font-size: 8pt;
+        }
+
+        .rank-chip,
+        .player-live-total,
+        .progress-track,
+        .progress-label {
+          display: none !important;
+        }
+
+        tbody tr {
+          height: 7mm;
+        }
+
+        tbody th,
+        tbody td {
+          min-width: 0;
+          height: 7mm;
+          padding: 0.5mm 2mm;
+          color: #111;
+          background: white !important;
+        }
+
+        tbody td {
+          padding: 0;
+        }
+
+        .category-name {
+          margin: 0;
+          font-size: 7.2pt;
+          line-height: 1;
+        }
+
+        .category-hint {
+          display: none;
+        }
+
+        .section-row {
+          height: 5.5mm;
+        }
+
+        .section-row th,
+        .section-row td {
+          height: 5.5mm;
+          padding: 0.5mm 2mm;
+          color: #111;
+          background: #e8e8e8 !important;
+          font-size: 6.8pt;
+        }
+
+        .summary-row {
+          height: 6.5mm;
+        }
+
+        .summary-row th,
+        .summary-row td {
+          height: 6.5mm;
+          background: #f4f4f4 !important;
+        }
+
+        .summary-row td > *,
+        .grand-total-row td > * {
+          visibility: hidden;
+        }
+
+        .grand-total-row {
+          height: 9mm;
+        }
+
+        .grand-total-row th,
+        .grand-total-row td {
+          height: 9mm;
+          color: #111;
+          background: white !important;
+          border-top: 2px solid #111 !important;
+        }
+
+        .grand-total-row th {
+          font-family: Georgia, "Times New Roman", serif;
+          font-size: 10pt;
+        }
+
+        .score-input {
+          width: 100%;
+          height: 100%;
+          padding: 0;
+          opacity: 0;
+          background: white !important;
+          border: 0 !important;
+          box-shadow: none !important;
+        }
+
+        .score-input::placeholder {
+          color: transparent;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="page-shell topbar">
+      <div class="brand">
+        <span class="brand-die" aria-hidden="true"><span></span></span>
+        Yams Night
+      </div>
+      <a class="topbar-link" href="#reguli">Vezi regulile jocului</a>
+    </header>
+
+    <main>
+      <section class="page-shell hero" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Foaie de scor · 3–8 jucători</p>
+          <h1 id="page-title">Fără calcule pe șervețel.</h1>
+          <p class="hero-copy">
+            O foaie de scor Yams / Yahtzee pentru seri între prieteni. Completezi punctele,
+            iar subtotalurile, bonusul și clasamentul se calculează singure.
+          </p>
+        </div>
+        <aside class="hero-note" aria-label="Jocul pe scurt">
+          <p class="hero-note-label">Jocul pe scurt</p>
+          <div class="hero-stats">
+            <div class="hero-stat"><strong>5</strong><span>zaruri</span></div>
+            <div class="hero-stat"><strong>3</strong><span>aruncări / tură</span></div>
+            <div class="hero-stat"><strong>13</strong><span>ture / jucător</span></div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="page-shell scorecard" aria-labelledby="scorecard-heading">
+        <div class="scorecard-toolbar">
+          <div class="scorecard-title-wrap">
+            <h2 id="scorecard-heading">Tabela serii</h2>
+            <p class="save-status" id="save-status" aria-live="polite">
+              Scorurile se salvează automat pe acest dispozitiv.
+            </p>
+          </div>
+          <div class="toolbar-actions" aria-label="Acțiuni tabelă">
+            <button class="button primary" id="add-player" type="button">
+              <span class="button-icon" aria-hidden="true">+</span>
+              Adaugă jucător
+            </button>
+            <button
+              class="button"
+              id="print-score"
+              type="button"
+              title="Printează un tabel gol pe o singură foaie A4 landscape"
+            >
+              Printează foaie A4
+            </button>
+            <button class="button" id="new-game" type="button">Joc nou</button>
+          </div>
+        </div>
+
+        <div class="table-scroll" tabindex="0" aria-label="Tabel de scor derulabil pe orizontală">
+          <table id="score-table">
+            <caption class="visually-hidden">
+              Foaie de scor Yams / Yahtzee pentru minimum trei jucători
+            </caption>
+          </table>
+        </div>
+
+        <div class="scorecard-footer">
+          <p class="validation-status" id="validation-status" aria-live="polite">
+            Completează o categorie după fiecare tură. Zero este un scor valid.
+          </p>
+          <span class="legend"><span class="legend-swatch"></span>scor înregistrat</span>
+        </div>
+      </section>
+
+      <section class="page-shell rules" id="reguli" aria-labelledby="rules-heading">
+        <div class="rules-heading">
+          <h2 id="rules-heading">Regulile în 90 de secunde.</h2>
+          <p>
+            Obiectivul este să obții cel mai mare total după 13 ture. La fiecare tură alegi
+            o singură categorie liberă — chiar dacă asta înseamnă să scrii zero.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-number">1</span>
+            <h3>Aruncă toate cele 5 zaruri</h3>
+            <p>Fiecare jucător începe tura cu toate zarurile și poate arunca de maximum trei ori.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">2</span>
+            <h3>Păstrează ce îți convine</h3>
+            <p>După prima și a doua aruncare, blochezi zarurile bune și relansezi numai restul.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">3</span>
+            <h3>Alege o categorie</h3>
+            <p>După ultima aruncare notezi scorul într-o categorie nefolosită. Alegerea este definitivă.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">4</span>
+            <h3>Compară totalurile</h3>
+            <p>După ce fiecare are 13 categorii completate, câștigă jucătorul cu totalul cel mai mare.</p>
+          </article>
+        </div>
+
+        <div class="scoring-guide">
+          <article class="guide-panel">
+            <h3>Secțiunea superioară</h3>
+            <p class="guide-intro">
+              Aduni numai zarurile cu valoarea categoriei. La minimum 63 de puncte primești
+              automat bonusul de 35.
+            </p>
+            <dl class="rule-list">
+              <div class="rule-line">
+                <dt>Ași → Șesari</dt>
+                <dd>Adună zarurile potrivite. Exemplu: 3, 3, 3, 5, 6 în „Treiari” valorează 9.</dd>
+              </div>
+              <div class="rule-line">
+                <dt>Bonus superior</dt>
+                <dd>+35 puncte dacă totalul de la Ași la Șesari ajunge la cel puțin 63.</dd>
+              </div>
+            </dl>
+            <p class="rule-note">
+              Reper simplu pentru bonus: trei zaruri din fiecare valoare înseamnă exact 63.
+            </p>
+          </article>
+
+          <article class="guide-panel dark">
+            <h3>Secțiunea inferioară</h3>
+            <p class="guide-intro">Aici contează combinația, nu doar valoarea unui singur zar.</p>
+            <dl class="rule-list">
+              <div class="rule-line"><dt>3 / 4 de un fel</dt><dd>Adună toate cele 5 zaruri.</dd></div>
+              <div class="rule-line"><dt>Full house</dt><dd>O pereche + trei de un fel = 25 puncte.</dd></div>
+              <div class="rule-line"><dt>Chintă mică</dt><dd>4 numere consecutive = 30 puncte.</dd></div>
+              <div class="rule-line"><dt>Chintă mare</dt><dd>5 numere consecutive = 40 puncte.</dd></div>
+              <div class="rule-line"><dt>Yams / Yahtzee</dt><dd>5 zaruri identice = 50 puncte.</dd></div>
+              <div class="rule-line"><dt>Șansă</dt><dd>Orice combinație; adună toate zarurile.</dd></div>
+            </dl>
+          </article>
+        </div>
+
+        <div class="extras">
+          <details>
+            <summary>Exemplu de alegere a scorului</summary>
+            <div class="detail-body">
+              <div class="dice-example" aria-label="Zaruri: trei, trei, trei, cinci, șase">
+                <span class="mini-die">3</span><span class="mini-die">3</span>
+                <span class="mini-die">3</span><span class="mini-die">5</span>
+                <span class="mini-die">6</span>
+              </div>
+              <p>
+                Poți scrie <strong>20</strong> la „3 de un fel”, <strong>9</strong> la „Treiari”
+                sau <strong>20</strong> la „Șansă”. Alegerea bună depinde de categoriile pe care le
+                mai ai libere.
+              </p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Bonus Yams și reguli de casă</summary>
+            <div class="detail-body">
+              <p>
+                Tabela include un rând opțional de <strong>+100</strong> pentru fiecare Yams
+                suplimentar, folosit în regulile Yahtzee atunci când primul Yams a fost punctat cu 50.
+              </p>
+              <p>
+                Înainte de joc, stabiliți dacă folosiți acest bonus și cum tratați „jokerul”. Dacă
+                preferați varianta Yams clasică fără bonus repetat, lăsați rândul gol.
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-shell page-footer">
+      <span>Yams Night · foaie de scor locală, fără cont și fără internet</span>
+      <span>Cel mai mare total câștigă. Revanșa rămâne opțională.</span>
+    </footer>
+
+    <dialog id="reset-dialog" aria-labelledby="reset-title">
+      <div class="dialog-body">
+        <h2 id="reset-title">Începem un joc nou?</h2>
+        <p>Toate scorurile vor fi golite, dar numele jucătorilor vor rămâne neschimbate.</p>
+        <div class="dialog-actions">
+          <button class="button" id="cancel-reset" type="button">Anulează</button>
+          <button class="button primary" id="confirm-reset" type="button">Golește scorurile</button>
+        </div>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <span id="toast-message">Jucător eliminat.</span>
+      <button id="undo-remove" type="button">Anulează</button>
+    </div>
+
+    <script>
+      (() => {
+        "use strict";
+
+        const STORAGE_KEY = "yams-night-scorecard-v1";
+        const MIN_PLAYERS = 3;
+        const MAX_PLAYERS = 8;
+        const BASE_CATEGORY_IDS = [
+          "ones",
+          "twos",
+          "threes",
+          "fours",
+          "fives",
+          "sixes",
+          "threeKind",
+          "fourKind",
+          "fullHouse",
+          "smallStraight",
+          "largeStraight",
+          "yams",
+          "chance",
+        ];
+
+        const categories = [
+          { id: "ones", label: "Ași", hint: "Adună zarurile de 1", kind: "upper", face: 1 },
+          { id: "twos", label: "Doiari", hint: "Adună zarurile de 2", kind: "upper", face: 2 },
+          { id: "threes", label: "Treiari", hint: "Adună zarurile de 3", kind: "upper", face: 3 },
+          { id: "fours", label: "Pătrari", hint: "Adună zarurile de 4", kind: "upper", face: 4 },
+          { id: "fives", label: "Cinciari", hint: "Adună zarurile de 5", kind: "upper", face: 5 },
+          { id: "sixes", label: "Șesari", hint: "Adună zarurile de 6", kind: "upper", face: 6 },
+          { id: "threeKind", label: "3 de un fel", hint: "Totalul tuturor zarurilor", kind: "sum" },
+          { id: "fourKind", label: "4 de un fel", hint: "Totalul tuturor zarurilor", kind: "sum" },
+          { id: "fullHouse", label: "Full house", hint: "Pereche + trei de un fel", kind: "fixed", fixed: 25 },
+          { id: "smallStraight", label: "Chintă mică", hint: "4 valori consecutive", kind: "fixed", fixed: 30 },
+          { id: "largeStraight", label: "Chintă mare", hint: "5 valori consecutive", kind: "fixed", fixed: 40 },
+          { id: "yams", label: "Yams / Yahtzee", hint: "5 zaruri identice", kind: "fixed", fixed: 50 },
+          { id: "chance", label: "Șansă", hint: "Totalul oricărei combinații", kind: "sum" },
+          { id: "yamsBonus", label: "Bonus Yams", hint: "+100 pentru fiecare Yams în plus", kind: "bonus" },
+        ];
+
+        const table = document.querySelector("#score-table");
+        const addPlayerButton = document.querySelector("#add-player");
+        const printButton = document.querySelector("#print-score");
+        const newGameButton = document.querySelector("#new-game");
+        const resetDialog = document.querySelector("#reset-dialog");
+        const cancelResetButton = document.querySelector("#cancel-reset");
+        const confirmResetButton = document.querySelector("#confirm-reset");
+        const saveStatus = document.querySelector("#save-status");
+        const validationStatus = document.querySelector("#validation-status");
+        const toast = document.querySelector("#toast");
+        const toastMessage = document.querySelector("#toast-message");
+        const undoRemoveButton = document.querySelector("#undo-remove");
+
+        let state = loadState();
+        let removedPlayer = null;
+        let toastTimer = null;
+
+        function uid() {
+          if (window.crypto && typeof window.crypto.randomUUID === "function") {
+            return window.crypto.randomUUID();
+          }
+          return `player-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+        }
+
+        function defaultState() {
+          return {
+            players: Array.from({ length: MIN_PLAYERS }, (_, index) => ({
+              id: uid(),
+              name: `Jucător ${index + 1}`,
+              scores: {},
+            })),
+          };
+        }
+
+        function loadState() {
+          try {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+            if (!saved || !Array.isArray(saved.players)) return defaultState();
+
+            const players = saved.players
+              .slice(0, MAX_PLAYERS)
+              .filter((player) => player && typeof player.id === "string")
+              .map((player, index) => ({
+                id: player.id,
+                name:
+                  typeof player.name === "string" && player.name.trim()
+                    ? player.name.slice(0, 28)
+                    : `Jucător ${index + 1}`,
+                scores:
+                  player.scores && typeof player.scores === "object" ? player.scores : {},
+              }));
+
+            while (players.length < MIN_PLAYERS) {
+              players.push({ id: uid(), name: `Jucător ${players.length + 1}`, scores: {} });
+            }
+
+            return { players };
+          } catch {
+            return defaultState();
+          }
+        }
+
+        function saveState(message = "Salvat automat") {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          const time = new Intl.DateTimeFormat("ro-RO", {
+            hour: "2-digit",
+            minute: "2-digit",
+          }).format(new Date());
+          saveStatus.textContent = `${message} · ${time}`;
+        }
+
+        function escapeHtml(value) {
+          return String(value)
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#039;");
+        }
+
+        function hasScore(player, categoryId) {
+          return Object.prototype.hasOwnProperty.call(player.scores, categoryId);
+        }
+
+        function scoreValue(player, categoryId) {
+          if (!hasScore(player, categoryId)) return null;
+          const value = Number(player.scores[categoryId]);
+          return Number.isFinite(value) ? value : null;
+        }
+
+        function isValidScore(category, value, player) {
+          if (value === null) return true;
+          if (!Number.isInteger(value) || value < 0) return false;
+
+          if (category.kind === "upper") {
+            return value <= category.face * 5 && value % category.face === 0;
+          }
+          if (category.kind === "sum") {
+            return value === 0 || (value >= 5 && value <= 30);
+          }
+          if (category.kind === "fixed") {
+            return value === 0 || value === category.fixed;
+          }
+          if (category.kind === "bonus") {
+            const firstYams = scoreValue(player, "yams");
+            return value <= 500 && value % 100 === 0 && (value === 0 || firstYams === 50);
+          }
+          return false;
+        }
+
+        function fieldAttributes(category) {
+          if (category.kind === "upper") {
+            return `min="0" max="${category.face * 5}" step="${category.face}"`;
+          }
+          if (category.kind === "sum") return 'min="0" max="30" step="1"';
+          if (category.kind === "fixed") {
+            return `min="0" max="${category.fixed}" step="${category.fixed}"`;
+          }
+          return 'min="0" max="500" step="100"';
+        }
+
+        function calculate(player) {
+          const validValue = (id) => {
+            const category = categories.find((item) => item.id === id);
+            const value = scoreValue(player, id);
+            return category && value !== null && isValidScore(category, value, player) ? value : 0;
+          };
+
+          const upperSubtotal = categories
+            .filter((category) => category.kind === "upper")
+            .reduce((total, category) => total + validValue(category.id), 0);
+          const upperBonus = upperSubtotal >= 63 ? 35 : 0;
+          const lowerSubtotal = categories
+            .filter((category) => ["sum", "fixed", "bonus"].includes(category.kind))
+            .reduce((total, category) => total + validValue(category.id), 0);
+          const filled = BASE_CATEGORY_IDS.filter((id) => {
+            const category = categories.find((item) => item.id === id);
+            const value = scoreValue(player, id);
+            return hasScore(player, id) && value !== null && isValidScore(category, value, player);
+          }).length;
+
+          return {
+            upperSubtotal,
+            upperBonus,
+            lowerSubtotal,
+            grandTotal: upperSubtotal + upperBonus + lowerSubtotal,
+            filled,
+          };
+        }
+
+        function categoryRow(category) {
+          const cells = state.players
+            .map((player) => {
+              const value = hasScore(player, category.id) ? player.scores[category.id] : "";
+              return `
+                <td>
+                  <input
+                    class="score-input"
+                    type="number"
+                    inputmode="numeric"
+                    ${fieldAttributes(category)}
+                    value="${escapeHtml(value)}"
+                    placeholder="—"
+                    data-player="${player.id}"
+                    data-category="${category.id}"
+                    aria-label="${escapeHtml(category.label)}, ${escapeHtml(player.name)}"
+                    title="Introdu scorul pentru ${escapeHtml(category.label)}"
+                  />
+                </td>`;
+            })
+            .join("");
+
+          return `
+            <tr>
+              <th scope="row">
+                <span class="category-name">${category.label}</span>
+                <span class="category-hint">${category.hint}</span>
+              </th>
+              ${cells}
+            </tr>`;
+        }
+
+        function sectionRow(label, hint) {
+          return `
+            <tr class="section-row">
+              <th scope="rowgroup">${label}</th>
+              ${state.players.map(() => `<td>${hint}</td>`).join("")}
+            </tr>`;
+        }
+
+        function summaryRow(id, label) {
+          return `
+            <tr class="summary-row">
+              <th scope="row">${label}</th>
+              ${state.players
+                .map(
+                  (player) => `
+                    <td>
+                      <strong class="summary-value" data-summary="${id}" data-player="${player.id}">0</strong>
+                      <span class="summary-note" data-note="${id}" data-player="${player.id}"></span>
+                    </td>`,
+                )
+                .join("")}
+            </tr>`;
+        }
+
+        function renderTable() {
+          const playerHeaders = state.players
+            .map(
+              (player) => `
+                <th scope="col" data-player-header="${player.id}">
+                  <div class="player-head">
+                    <span class="rank-chip">Lider</span>
+                    <label class="visually-hidden" for="name-${player.id}">Numele jucătorului</label>
+                    <input
+                      class="player-name"
+                      id="name-${player.id}"
+                      maxlength="28"
+                      value="${escapeHtml(player.name)}"
+                      data-name-player="${player.id}"
+                    />
+                    ${
+                      state.players.length > MIN_PLAYERS
+                        ? `<button class="remove-player" type="button" data-remove-player="${player.id}" aria-label="Elimină ${escapeHtml(player.name)}" title="Elimină jucătorul">×</button>`
+                        : ""
+                    }
+                    <div class="player-live-total">
+                      <strong data-header-total="${player.id}">0</strong><span>puncte</span>
+                    </div>
+                    <div class="progress-track" aria-hidden="true"><span data-progress="${player.id}"></span></div>
+                    <span class="progress-label" data-progress-label="${player.id}">0 / 13 categorii</span>
+                  </div>
+                </th>`,
+            )
+            .join("");
+
+          const upperRows = categories.filter((category) => category.kind === "upper").map(categoryRow).join("");
+          const lowerRows = categories.filter((category) => category.kind !== "upper").map(categoryRow).join("");
+
+          table.innerHTML = `
+            <thead>
+              <tr>
+                <th scope="col">Categorie &amp; calcul</th>
+                ${playerHeaders}
+              </tr>
+            </thead>
+            <tbody>
+              ${sectionRow("Secțiunea superioară", "Bonus la 63+")}
+              ${upperRows}
+              ${summaryRow("upperSubtotal", "Subtotal superior")}
+              ${summaryRow("upperBonus", "Bonus superior")}
+              ${sectionRow("Secțiunea inferioară", "Combinații")}
+              ${lowerRows}
+              ${summaryRow("lowerSubtotal", "Total inferior")}
+              <tr class="grand-total-row">
+                <th scope="row">Total general</th>
+                ${state.players
+                  .map(
+                    (player) => `
+                      <td>
+                        <strong class="summary-value" data-summary="grandTotal" data-player="${player.id}">0</strong>
+                        <span class="summary-note" data-note="grandTotal" data-player="${player.id}">joc în desfășurare</span>
+                      </td>`,
+                  )
+                  .join("")}
+              </tr>
+            </tbody>`;
+
+          attachTableListeners();
+          renderTotals();
+          addPlayerButton.disabled = state.players.length >= MAX_PLAYERS;
+          addPlayerButton.title =
+            state.players.length >= MAX_PLAYERS ? "Tabela acceptă maximum 8 jucători" : "Adaugă un jucător";
+        }
+
+        function attachTableListeners() {
+          table.querySelectorAll("[data-name-player]").forEach((input) => {
+            input.addEventListener("input", (event) => {
+              const player = state.players.find((item) => item.id === event.currentTarget.dataset.namePlayer);
+              if (!player) return;
+              player.name = event.currentTarget.value.slice(0, 28);
+              table
+                .querySelectorAll(`.score-input[data-player="${player.id}"]`)
+                .forEach((scoreInput) => {
+                  const category = categories.find((item) => item.id === scoreInput.dataset.category);
+                  if (category) scoreInput.setAttribute("aria-label", `${category.label}, ${player.name}`);
+                });
+              const removeButton = table.querySelector(`[data-remove-player="${player.id}"]`);
+              if (removeButton) removeButton.setAttribute("aria-label", `Elimină ${player.name}`);
+              saveState("Nume salvat");
+            });
+            input.addEventListener("blur", (event) => {
+              const player = state.players.find((item) => item.id === event.currentTarget.dataset.namePlayer);
+              if (!player || event.currentTarget.value.trim()) return;
+              player.name = `Jucător ${state.players.indexOf(player) + 1}`;
+              event.currentTarget.value = player.name;
+              saveState("Nume salvat");
+            });
+          });
+
+          table.querySelectorAll("[data-remove-player]").forEach((button) => {
+            button.addEventListener("click", () => removePlayer(button.dataset.removePlayer));
+          });
+
+          table.querySelectorAll(".score-input").forEach((input) => {
+            input.addEventListener("input", (event) => updateScore(event.currentTarget));
+            input.addEventListener("change", (event) => {
+              event.currentTarget.classList.remove("just-updated");
+              void event.currentTarget.offsetWidth;
+              event.currentTarget.classList.add("just-updated");
+            });
+          });
+        }
+
+        function updateScore(input) {
+          const player = state.players.find((item) => item.id === input.dataset.player);
+          const category = categories.find((item) => item.id === input.dataset.category);
+          if (!player || !category) return;
+
+          if (input.value.trim() === "") {
+            delete player.scores[category.id];
+          } else {
+            player.scores[category.id] = Number(input.value);
+          }
+
+          const value = scoreValue(player, category.id);
+          const isValid = isValidScore(category, value, player);
+          setInputValidity(input, isValid, category, player);
+          renderTotals();
+          saveState(isValid ? "Scor salvat" : "Valoare păstrată pentru corectare");
+        }
+
+        function validationMessage(category, player) {
+          if (category.kind === "upper") {
+            return `La ${category.label}, scorul trebuie să fie 0 sau un multiplu de ${category.face}, până la ${category.face * 5}.`;
+          }
+          if (category.kind === "sum") return `${category.label} acceptă 0 sau un total între 5 și 30.`;
+          if (category.kind === "fixed") return `${category.label} acceptă doar 0 sau ${category.fixed}.`;
+          if (scoreValue(player, "yams") !== 50) return "Bonusul Yams se acordă numai dacă primul Yams valorează 50.";
+          return "Bonusul Yams trebuie introdus în pași de 100.";
+        }
+
+        function setInputValidity(input, isValid, category, player) {
+          input.classList.toggle("invalid", !isValid);
+          input.setAttribute("aria-invalid", String(!isValid));
+          input.title = isValid
+            ? `Introdu scorul pentru ${category.label}`
+            : validationMessage(category, player);
+        }
+
+        function renderTotals() {
+          let invalidCount = 0;
+          const totals = state.players.map((player) => ({ player, ...calculate(player) }));
+
+          state.players.forEach((player) => {
+            categories.forEach((category) => {
+              const input = table.querySelector(
+                `.score-input[data-player="${player.id}"][data-category="${category.id}"]`,
+              );
+              if (!input) return;
+              const value = scoreValue(player, category.id);
+              const isValid = isValidScore(category, value, player);
+              setInputValidity(input, isValid, category, player);
+              if (!isValid) invalidCount += 1;
+            });
+          });
+
+          totals.forEach(({ player, upperSubtotal, upperBonus, lowerSubtotal, grandTotal, filled }) => {
+            setSummary(player.id, "upperSubtotal", upperSubtotal, `${Math.max(0, 63 - upperSubtotal)} până la bonus`);
+            setSummary(
+              player.id,
+              "upperBonus",
+              upperBonus,
+              upperBonus ? "bonus obținut" : `lipsește ${Math.max(0, 63 - upperSubtotal)}`,
+              upperBonus > 0,
+            );
+            setSummary(player.id, "lowerSubtotal", lowerSubtotal, "inclusiv bonus Yams");
+            setSummary(
+              player.id,
+              "grandTotal",
+              grandTotal,
+              filled === 13 ? "scor final" : `${13 - filled} categorii rămase`,
+            );
+
+            const headerTotal = table.querySelector(`[data-header-total="${player.id}"]`);
+            const progress = table.querySelector(`[data-progress="${player.id}"]`);
+            const progressLabel = table.querySelector(`[data-progress-label="${player.id}"]`);
+            if (headerTotal) headerTotal.textContent = grandTotal;
+            if (progress) progress.style.width = `${(filled / 13) * 100}%`;
+            if (progressLabel) progressLabel.textContent = `${filled} / 13 categorii`;
+          });
+
+          const activeTotals = totals.filter((item) => item.filled > 0);
+          const bestTotal = activeTotals.length ? Math.max(...activeTotals.map((item) => item.grandTotal)) : null;
+          table.querySelectorAll("[data-player-header]").forEach((header) => {
+            const item = totals.find((entry) => entry.player.id === header.dataset.playerHeader);
+            header.classList.toggle(
+              "is-leading",
+              bestTotal !== null && item && item.filled > 0 && item.grandTotal === bestTotal,
+            );
+          });
+
+          if (invalidCount > 0) {
+            validationStatus.textContent = `${invalidCount} ${invalidCount === 1 ? "scor trebuie corectat" : "scoruri trebuie corectate"}; valorile invalide nu intră în total.`;
+            validationStatus.classList.add("error");
+          } else {
+            validationStatus.textContent = "Completează o categorie după fiecare tură. Zero este un scor valid.";
+            validationStatus.classList.remove("error");
+          }
+        }
+
+        function setSummary(playerId, key, value, note, earned = false) {
+          const valueElement = table.querySelector(`[data-summary="${key}"][data-player="${playerId}"]`);
+          const noteElement = table.querySelector(`[data-note="${key}"][data-player="${playerId}"]`);
+          if (valueElement) {
+            valueElement.textContent = value;
+            valueElement.classList.toggle("bonus-earned", earned);
+          }
+          if (noteElement) noteElement.textContent = note;
+        }
+
+        function addPlayer() {
+          if (state.players.length >= MAX_PLAYERS) return;
+          state.players.push({
+            id: uid(),
+            name: `Jucător ${state.players.length + 1}`,
+            scores: {},
+          });
+          saveState("Jucător adăugat");
+          renderTable();
+        }
+
+        function removePlayer(playerId) {
+          if (state.players.length <= MIN_PLAYERS) return;
+          const index = state.players.findIndex((player) => player.id === playerId);
+          if (index < 0) return;
+
+          removedPlayer = { player: state.players[index], index };
+          state.players.splice(index, 1);
+          saveState("Jucător eliminat");
+          renderTable();
+          showToast(`${removedPlayer.player.name || "Jucătorul"} a fost eliminat.`);
+        }
+
+        function undoRemove() {
+          if (!removedPlayer || state.players.length >= MAX_PLAYERS) return;
+          state.players.splice(removedPlayer.index, 0, removedPlayer.player);
+          removedPlayer = null;
+          hideToast();
+          saveState("Eliminare anulată");
+          renderTable();
+        }
+
+        function showToast(message) {
+          clearTimeout(toastTimer);
+          toastMessage.textContent = message;
+          toast.classList.add("show");
+          toastTimer = window.setTimeout(() => {
+            removedPlayer = null;
+            hideToast();
+          }, 6500);
+        }
+
+        function hideToast() {
+          clearTimeout(toastTimer);
+          toast.classList.remove("show");
+        }
+
+        function openResetDialog() {
+          if (typeof resetDialog.showModal === "function") {
+            resetDialog.showModal();
+          } else if (window.confirm("Golești toate scorurile și păstrezi numele jucătorilor?")) {
+            resetScores();
+          }
+        }
+
+        function resetScores() {
+          state.players.forEach((player) => {
+            player.scores = {};
+          });
+          if (resetDialog.open) resetDialog.close();
+          saveState("Joc nou pregătit");
+          renderTable();
+        }
+
+        addPlayerButton.addEventListener("click", addPlayer);
+        printButton.addEventListener("click", () => window.print());
+        newGameButton.addEventListener("click", openResetDialog);
+        cancelResetButton.addEventListener("click", () => resetDialog.close());
+        confirmResetButton.addEventListener("click", resetScores);
+        undoRemoveButton.addEventListener("click", undoRemove);
+        resetDialog.addEventListener("click", (event) => {
+          if (event.target === resetDialog) resetDialog.close();
+        });
+
+        renderTable();
+      })();
+    </script>
+  </body>
+</html>
