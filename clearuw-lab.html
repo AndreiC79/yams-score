@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>ClearUW Lab — corecție culori foto subacvatice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>:root{--navy-950:#050f1a;--navy-900:#0a1a2b;--navy-800:#0f2438;--navy-700:#16324a;--navy-600:#1f4560;--teal:#2dd4bf;--teal-dim:#1a8f80;--coral:#ff7a5c;--sand:#e9dfc9;--sand-dim:#a8a08e;--line:#1e3549}*{box-sizing:border-box}body,html{margin:0;padding:0}body{background:radial-gradient(120% 140% at 50% -10%,#0d2337 0,var(--navy-950) 55%);color:var(--sand);font-family:'Space Grotesk',system-ui,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}.wrap{max-width:1320px;margin:0 auto;padding:20px 16px 60px}.mode-tabs{display:flex;gap:8px;margin-bottom:14px}.mode-tab{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13px;background:var(--navy-800);border:1px solid var(--line);color:var(--sand-dim);border-radius:10px;padding:9px 16px;cursor:pointer;transition:.15s}.mode-tab.active{background:var(--teal);color:var(--navy-950);border-color:var(--teal)}.mode-tab:not(.active):hover{background:var(--navy-700);color:var(--sand)}header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}header h1{font-size:22px;margin:0;font-weight:700;display:flex;align-items:center;gap:10px}header h1 .dot{width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal)}header p{margin:2px 0 0;color:var(--sand-dim);font-size:12.5px;font-family:'IBM Plex Mono',monospace}.layout{display:grid;grid-template-columns:1fr 360px;gap:16px;align-items:start}.sheet{display:contents}.viewer-card{background:linear-gradient(180deg,var(--navy-800),var(--navy-900));border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0;max-width:100%}.hidden{display:none!important}.viewer-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}.toolbar-group{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.chip{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--sand-dim);background:var(--navy-700);border:1px solid var(--line);border-radius:20px;padding:4px 10px}.icon-btn{background:var(--navy-700);border:1px solid var(--line);color:var(--sand);width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;line-height:1;transition:background .15s,transform .1s}.icon-btn:hover{background:var(--navy-600)}.icon-btn:active{transform:scale(.94)}.viewport{position:relative;width:100%;aspect-ratio:4/3;background:#020a12;overflow:hidden;cursor:grab}.viewport:not(.empty){touch-action:none}.viewport.empty{touch-action:auto;display:flex;align-items:center;justify-content:center}.viewport.panning{cursor:grabbing}.empty-msg{text-align:center;color:var(--sand-dim);font-family:'IBM Plex Mono',monospace;font-size:12.5px;padding:30px}.empty-msg .big{font-size:34px;display:block;margin-bottom:8px;opacity:.6}.stage{position:absolute;top:0;left:0;width:100%;height:100%;transform-origin:0 0}.stage canvas{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain}#canvasAfter,#videoCanvasAfter{clip-path:inset(0 0 0 50%)}.divider{position:absolute;top:0;bottom:0;left:50%;width:0;pointer-events:none}.divider .line{position:absolute;top:0;bottom:0;left:0;width:2px;background:var(--teal);box-shadow:0 0 8px rgba(45,212,191,.7)}.divider .handle{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:var(--teal);border:2px solid var(--navy-950);display:flex;align-items:center;justify-content:center;pointer-events:auto;cursor:ew-resize;font-size:13px;color:var(--navy-950);font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,.4)}.badge{position:absolute;top:10px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.06em;background:rgba(5,15,26,.7);border:1px solid var(--line);padding:3px 9px;border-radius:20px;pointer-events:none;color:var(--sand-dim)}.badge.before{left:10px}.badge.after{right:10px;color:var(--teal);border-color:var(--teal-dim)}.strip{display:flex;gap:8px;padding:10px 12px;overflow-x:auto;overflow-y:hidden;border-top:1px solid var(--line);min-width:0;max-width:100%;touch-action:pan-x;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--navy-600) transparent}.strip::-webkit-scrollbar{height:5px}.strip::-webkit-scrollbar-track{background:transparent}.strip::-webkit-scrollbar-thumb{background:var(--navy-600);border-radius:3px}.thumb{position:relative;flex:0 0 auto;width:58px;height:58px;border-radius:8px;overflow:hidden;border:2px solid transparent;cursor:pointer;background:var(--navy-700)}.thumb.active{border-color:var(--teal)}.thumb img{width:100%;height:100%;object-fit:cover;display:block}.thumb .rm{position:absolute;top:2px;right:2px;width:16px;height:16px;border-radius:50%;background:rgba(5,15,26,.85);color:var(--coral);font-size:10px;line-height:16px;text-align:center}.thumb.add{display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--teal);border:2px dashed var(--line)}.stats-bar{display:flex;gap:14px;flex-wrap:wrap;padding:8px 12px;border-top:1px solid var(--line);font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--sand-dim)}.stats-bar b{color:var(--teal);font-weight:600}.panel{background:linear-gradient(180deg,var(--navy-800),var(--navy-900));border:1px solid var(--line);border-radius:14px;padding:16px;max-height:calc(100vh - 40px);overflow-y:auto;overscroll-behavior:contain;position:sticky;top:12px}.panel h2{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--sand-dim);margin:14px 0 10px;font-family:'IBM Plex Mono',monospace;font-weight:500}.panel h2:first-child{margin-top:0}select{width:100%;background:var(--navy-700);color:var(--sand);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-family:'Space Grotesk',sans-serif;font-size:13px}.preset-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}.btn{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:12px;border-radius:9px;padding:9px 10px;cursor:pointer;border:1px solid var(--line);background:var(--navy-700);color:var(--sand);transition:background .15s,transform .1s}.btn:hover{background:var(--navy-600)}.btn:active{transform:scale(.97)}.btn.primary{background:var(--teal);color:var(--navy-950);border-color:var(--teal)}.btn.primary:hover{background:#3fe0cb}.btn.full{width:100%}.btn-row{display:flex;gap:8px}.inline-buttons{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.inline-buttons .btn{flex:1;font-size:11px;padding:7px 8px}.slider-row{margin-bottom:10px}.slider-row label{display:flex;justify-content:space-between;font-size:11.5px;color:var(--sand-dim);margin-bottom:3px;font-family:'IBM Plex Mono',monospace}.slider-row label .val{color:var(--teal)}input[type=range]{-webkit-appearance:none;width:100%;height:4px;border-radius:3px;background:var(--navy-600);outline:0}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:var(--teal);cursor:pointer;border:2px solid var(--navy-950);margin-top:-1px}input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--teal);border:2px solid var(--navy-950);cursor:pointer}.small{font-size:11px;color:var(--sand-dim);line-height:1.5;margin-top:6px}.small b{color:var(--sand)}.extraToggle{display:flex;align-items:center;justify-content:space-between;margin:4px 0 6px}.extraToggle span{font-size:12.5px;font-weight:600}.switch{width:32px;height:18px;border-radius:20px;background:var(--navy-600);position:relative;cursor:pointer;border:1px solid var(--line);flex:0 0 auto}.switch.on{background:var(--teal-dim)}.switch .knob{position:absolute;top:1px;left:1px;width:14px;height:14px;border-radius:50%;background:var(--sand);transition:left .15s}.switch.on .knob{left:15px;background:var(--navy-950)}.extras-block{opacity:.4;pointer-events:none;transition:opacity .15s}.extras-block.enabled{opacity:1;pointer-events:auto}.code{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--teal)}.status{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--sand-dim);margin-top:10px;min-height:14px}.chip-strip,.quick-slider,.sheet-grab{display:none}@media (max-width:960px){body,html{height:100%;overflow:hidden}.wrap{height:100dvh;max-width:none;padding:8px 8px 0;display:flex;flex-direction:column;overflow:hidden}.mode-tabs,header{margin-bottom:6px;flex:0 0 auto}header h1{font-size:17px}header p{display:none}.mode-tab{padding:7px 13px;font-size:12.5px}footer{display:none}.layout{display:flex;flex-direction:column;align-items:stretch;flex:1 1 auto;min-height:0;min-width:0;width:100%;position:relative;padding-bottom:var(--sheet-collapsed,138px)}.viewer-card{flex:1 1 auto;min-height:0;min-width:0;width:100%;max-width:100%;border-radius:12px}.viewport{aspect-ratio:auto!important;flex:1 1 auto;min-height:0}.strip{flex:0 0 auto;scroll-snap-type:x proximity;padding:8px 10px}.stats-bar{flex:0 0 auto;font-size:10px;padding:6px 10px}.viewer-toolbar{flex:0 0 auto;padding:7px 10px}.sheet{position:fixed;left:0;right:0;bottom:0;z-index:40;background:linear-gradient(180deg,#12293e,var(--navy-900));border-top:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 -8px 28px rgba(0,0,0,.5);display:flex;flex-direction:column;transition:height .25s cubic-bezier(.4,0,.2,1);overscroll-behavior:contain}.sheet.collapsed{height:var(--sheet-collapsed,138px)}.sheet.half{height:52dvh}.sheet.full{height:88dvh}.sheet-grab{display:flex;align-items:center;justify-content:center;height:22px;flex:0 0 auto;cursor:grab;touch-action:none}.sheet-grab .grabber{width:38px;height:4px;border-radius:3px;background:var(--navy-600)}.chip-strip{display:flex;gap:6px;overflow-x:auto;padding:2px 10px 8px;flex:0 0 auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.chip-strip::-webkit-scrollbar{display:none}.ctl-chip{flex:0 0 auto;font-family:'IBM Plex Mono',monospace;font-size:11px;background:var(--navy-700);border:1px solid var(--line);color:var(--sand-dim);border-radius:20px;padding:6px 12px;cursor:pointer;white-space:nowrap}.ctl-chip.active{background:var(--teal);color:var(--navy-950);border-color:var(--teal);font-weight:600}.quick-slider{display:block;padding:0 14px 10px;flex:0 0 auto}.quick-slider label{display:flex;justify-content:space-between;font-size:11.5px;color:var(--sand-dim);margin-bottom:5px;font-family:'IBM Plex Mono',monospace}.quick-slider label .val{color:var(--teal)}.quick-slider input[type=range]{height:6px}.quick-slider input[type=range]::-webkit-slider-thumb{width:22px;height:22px;margin-top:-2px}.quick-slider input[type=range]::-moz-range-thumb{width:20px;height:20px}.panel{max-height:none;height:auto;flex:1 1 auto;min-height:0;border:0;border-radius:0;background:0 0;position:static;padding:0 14px 20px;overflow-y:auto;overscroll-behavior:contain}.sheet.collapsed .panel{display:none}.divider .handle{width:46px;height:46px;font-size:16px}input[type=range]{height:6px}input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-2px}input[type=range]::-moz-range-thumb{width:18px;height:18px}.btn{padding:11px 12px}.thumb{width:52px;height:52px;scroll-snap-align:center}}.file-drop{position:relative;overflow:hidden}.file-drop input[type=file]{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}.visually-hidden-file{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}footer{margin-top:24px;color:var(--sand-dim);font-size:11px;font-family:'IBM Plex Mono',monospace;text-align:center;opacity:.6}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1><span class="dot"></span>ClearUW Lab</h1>
+    <p>corecție automată de culoare pentru foto și video subacvatic — direct în browser, fără upload</p>
+  </header>
+  <div class="mode-tabs">
+    <button class="mode-tab active" id="tabFoto">📷 Foto</button>
+    <button class="mode-tab" id="tabVideo">🎬 Video</button>
+  </div>
+  <div class="layout">
+    <div class="viewer-card" id="fotoViewer">
+      <div class="viewer-toolbar">
+        <div class="toolbar-group">
+          <button class="icon-btn" id="btnZoomOut" title="Zoom out">–</button>
+          <span class="chip" id="zoomLabel">100%</span>
+          <button class="icon-btn" id="btnZoomIn" title="Zoom in">+</button>
+          <button class="icon-btn" id="btnZoomReset" title="Reset zoom">⤾</button>
+        </div>
+        <div class="toolbar-group">
+          <span class="chip" id="dimsLabel">— × —</span>
+        </div>
+      </div>
+      <div class="viewport empty" id="viewport">
+        <label class="empty-msg file-drop" id="emptyMsg" style="cursor:pointer;">
+          <span class="big">📷</span>
+          apasă aici ca să alegi o poză UW (jpg/png)<br>sau trage fișierul peste
+          <input type="file" accept="image/*" multiple id="fileInputEmpty">
+        </label>
+        <div class="stage" id="stage" style="display:none;">
+          <canvas id="canvasBefore"></canvas>
+          <canvas id="canvasAfter"></canvas>
+        </div>
+        <div class="badge before" style="display:none;" id="badgeBefore">ORIGINAL</div>
+        <div class="badge after" style="display:none;" id="badgeAfter">CLEARUW</div>
+        <div class="divider" id="divider" style="display:none;">
+          <div class="line"></div>
+          <div class="handle">⇔</div>
+        </div>
+      </div>
+      <div class="strip" id="thumbStrip">
+        <label class="thumb add file-drop" id="thumbAdd">＋<input type="file" id="fileInputHidden" accept="image/*" multiple></label>
+      </div>
+      <div class="stats-bar">
+        <span>Mean RGB: <b id="statMeans">—</b></span>
+        <span id="statThresh"></span>
+      </div>
+    </div>
+    <div class="viewer-card hidden" id="videoViewer">
+      <div class="viewer-toolbar">
+        <div class="toolbar-group">
+          <button class="icon-btn" id="btnVideoPlay" title="Play/Pauză">▶</button>
+          <span class="chip" id="videoTimeLabel">0:00 / 0:00</span>
+        </div>
+        <div class="toolbar-group">
+          <span class="chip" id="videoDimsLabel">— × —</span>
+          <span class="chip" id="recalibChip" title="Recalibrare periodică netezită">calibrare: —</span>
+        </div>
+      </div>
+      <div class="viewport empty" id="videoViewport">
+        <label class="empty-msg file-drop" id="videoEmptyMsg" style="cursor:pointer;">
+          <span class="big">🎬</span>
+          apasă aici ca să alegi un clip UW (mp4/mov)<br>sau trage fișierul peste
+          <input type="file" accept="video/*" id="videoFileInputEmpty">
+        </label>
+        <div class="stage" id="videoStage" style="display:none;">
+          <canvas id="videoCanvasBefore"></canvas>
+          <canvas id="videoCanvasAfter"></canvas>
+        </div>
+        <div class="badge before" style="display:none;" id="videoBadgeBefore">ORIGINAL</div>
+        <div class="badge after" style="display:none;" id="videoBadgeAfter">CLEARUW</div>
+        <div class="divider" id="videoDivider" style="display:none;">
+          <div class="line"></div>
+          <div class="handle">⇔</div>
+        </div>
+      </div>
+      <div style="padding:10px 12px;">
+        <input type="range" id="videoScrub" min="0" max="1000" value="0" style="width:100%;">
+      </div>
+      <div class="strip" style="justify-content:space-between;">
+        <label class="btn file-drop" id="btnLoadVideo">Încarcă alt clip<input type="file" id="videoFileInputEl" accept="video/*"></label>
+        <button class="btn primary" id="btnExportVideo">Exportă video corectat</button>
+      </div>
+      <div class="stats-bar" id="videoExportProgress" style="display:none;">
+        <span>Export: <b id="exportProgressLabel">0%</b></span>
+      </div>
+      <div class="stats-bar">
+        <span>Mean RGB: <b id="videoStatMeans">—</b></span>
+        <span id="videoStatThresh"></span>
+      </div>
+    </div>
+    <div class="sheet collapsed" id="sheet">
+      <div class="sheet-grab" id="sheetGrab"><span class="grabber"></span></div>
+      <div class="chip-strip" id="chipStrip"></div>
+      <div class="quick-slider" id="quickSlider">
+        <label><span id="quickLabel">Black pct</span><span class="val" id="quickVal">0.5%</span></label>
+        <input type="range" id="quickRange" min="0" max="5" step="0.1" value="0.5">
+      </div>
+      <div class="panel" id="panelScroll">
+        <h2>Metodă</h2>
+      <select id="method">
+        <option value="clearuw" selected>ClearUW Auto</option>
+        <option value="auto">Auto Underwater</option>
+        <option value="gray">Gray World</option>
+        <option value="red">Red Compensation</option>
+        <option value="levels">Auto Levels</option>
+        <option value="retinex">Retinex-lite</option>
+        <option value="manual">Manual only</option>
+        <option value="original">Original</option>
+      </select>
+      <div class="preset-grid">
+        <button class="btn" data-preset="shallow">Shallow 0–5m</button>
+        <button class="btn" data-preset="medium">5–15m</button>
+        <button class="btn" data-preset="deep">15–30m</button>
+        <button class="btn" data-preset="green">Green water</button>
+        <button class="btn" data-preset="clearuw">ClearUW</button>
+        <button class="btn" data-preset="clearuwStrong">ClearUW strong</button>
+      </div>
+      <h2>ClearUW Auto controls</h2>
+      <div class="slider-row">
+        <label>Black pct <span class="val" id="v-dpLow">0.5%</span></label>
+        <input type="range" id="dpLow" min="0" max="5" step="0.1" value="0.5">
+      </div>
+      <div class="slider-row">
+        <label>White pct <span class="val" id="v-dpHigh">99.7%</span></label>
+        <input type="range" id="dpHigh" min="90" max="100" step="0.1" value="99.7">
+      </div>
+      <div class="slider-row">
+        <label>Red recovery <span class="val" id="v-redAdd">0.00</span></label>
+        <input type="range" id="redAdd" min="0" max="2" step="0.05" value="0">
+      </div>
+      <div class="inline-buttons">
+        <button class="btn" id="dpStandard">Standard 99.7%</button>
+        <button class="btn" id="dpStrong">Puternic 95%</button>
+      </div>
+      <div class="small">Pentru fiecare canal R/G/B independent: percentila joasă → negru, percentila înaltă → alb, apoi stretch liniar 0–255. <b>Red recovery</b> se adaugă separat, opțional, când roșul lipsește la adâncime.</div>
+      <h2>Protecție roșu (auto-detect)</h2>
+      <div class="slider-row">
+        <label>Cap gain roșu (× G/B) <span class="val" id="v-redGainCap">3.0</span></label>
+        <input type="range" id="redGainCap" min="1.2" max="8" step="0.1" value="3.0">
+      </div>
+      <div class="extraToggle">
+        <span>Forțează mod conservator pe poza asta</span>
+        <div class="switch" id="forceConservative"><div class="knob"></div></div>
+      </div>
+      <div class="slider-row">
+        <label>Amestecă înapoi roșu original <span class="val" id="v-redBlendOriginal">0%</span></label>
+        <input type="range" id="redBlendOriginal" min="0" max="100" step="1" value="0">
+      </div>
+      <div class="small">Detectează automat scenele unde roșul ar deveni artificial (zgomot izolat sau un subiect mic și întunecat) și limitează stretch-ul în acele cazuri. Dacă tot apare roșu nenatural pe o poză, sliderul de mai sus amestecă rezultatul cu roșul original, indiferent de detecția automată.</div>
+      <h2>Curbă fină roșu</h2>
+      <div class="slider-row">
+        <label>Putere curbă <span class="val" id="v-redCurve">0.0</span></label>
+        <input type="range" id="redCurve" min="0" max="10" step="0.1" value="0">
+      </div>
+      <div class="slider-row">
+        <label>Punct de mijloc <span class="val" id="v-redCurveMid">0.63</span></label>
+        <input type="range" id="redCurveMid" min="0.1" max="0.9" step="0.01" value="0.63">
+      </div>
+      <div class="small">Adaugă o curbă de contrast dedicată doar canalului roșu, peste stretch-ul de bază — utilă când tonurile roșii rămân plate după corecția standard.</div>
+      <h2>ClearUW pipeline</h2>
+      <div class="extraToggle">
+        <span>Enable extra corrections</span>
+        <div class="switch" id="enableExtras"><div class="knob"></div></div>
+      </div>
+      <div class="small">OFF = ClearUW Auto pur: percentile stretch + protecție canal roșu. Red recovery rămâne separat, mereu activ.</div>
+      <div id="extraBlock" class="extras-block">
+        <h2>Color & visibility</h2>
+        <div class="slider-row">
+          <label>Temperature <span class="val" id="v-temperature">0</span></label>
+          <input type="range" id="temperature" min="-100" max="100" step="1" value="0">
+        </div>
+        <div class="slider-row">
+          <label>Tint G↔M <span class="val" id="v-tint">0</span></label>
+          <input type="range" id="tint" min="-100" max="100" step="1" value="0">
+        </div>
+        <div class="slider-row">
+          <label>Water Color <span class="val" id="v-waterColor">0</span></label>
+          <input type="range" id="waterColor" min="-100" max="100" step="1" value="0">
+        </div>
+        <div class="slider-row">
+          <label>Clarity <span class="val" id="v-clarity">0</span></label>
+          <input type="range" id="clarity" min="0" max="100" step="1" value="0">
+        </div>
+        <div class="small">Water Color: negativ = mai verde, pozitiv = mai albastru. Clarity crește contrastul local.</div>
+        <h2 id="rgbHead">Corecție culoare</h2>
+        <div class="slider-row">
+          <label>Red gain <span class="val" id="v-rGain">1.00</span></label>
+          <input type="range" id="rGain" min="0.2" max="4" step="0.05" value="1">
+        </div>
+        <div class="slider-row">
+          <label>Green gain <span class="val" id="v-gGain">1.00</span></label>
+          <input type="range" id="gGain" min="0.2" max="4" step="0.05" value="1">
+        </div>
+        <div class="slider-row">
+          <label>Blue gain <span class="val" id="v-bGain">1.00</span></label>
+          <input type="range" id="bGain" min="0.2" max="4" step="0.05" value="1">
+        </div>
+        <div class="slider-row">
+          <label>Saturație <span class="val" id="v-sat">1.00</span></label>
+          <input type="range" id="sat" min="0" max="3" step="0.01" value="1">
+        </div>
+        <h2 id="toneHead">Ton</h2>
+        <div class="slider-row">
+          <label>Expunere <span class="val" id="v-exposure">0.0</span></label>
+          <input type="range" id="exposure" min="-3" max="3" step="0.1" value="0">
+        </div>
+        <div class="slider-row">
+          <label>Contrast <span class="val" id="v-contrast">1.00</span></label>
+          <input type="range" id="contrast" min="0.3" max="2.5" step="0.05" value="1">
+        </div>
+        <div class="slider-row">
+          <label>Gamma <span class="val" id="v-gamma">1.00</span></label>
+          <input type="range" id="gamma" min="0.3" max="3" step="0.05" value="1">
+        </div>
+        <div class="slider-row">
+          <label>Dehaze <span class="val" id="v-dehaze">0.00</span></label>
+          <input type="range" id="dehaze" min="0" max="1" step="0.01" value="0">
+        </div>
+      </div>
+      <h2>Despre algoritm</h2>
+      <div class="small">ClearUW folosește un stretch de nivele pe fiecare canal de culoare, calibrat automat pentru condiții subacvatice, cu protecție dedicată pentru roșu în scene foarte albastre sau de adâncime.</div>
+      <div class="btn-row" id="photoExportRow" style="margin-top:16px;">
+        <button class="btn" id="btnReset">Reset</button>
+        <button class="btn primary" id="btnDownload" style="flex:1;">Export JPEG</button>
+      </div>
+      <div class="status" id="status"></div>
+      </div>
+    </div>
+  </div>
+  <footer>toate pozele și clipurile rămân pe dispozitiv · nimic nu se încarcă pe server</footer>
+</div>
+<script>const WORK_MAX_DIM = 1600;
+
+function clamp(v) {
+  return v < 0 ? 0 : v > 255 ? 255 : v;
+}
+
+function meanRGB(data) {
+  let r = 0, g = 0, b = 0, n = data.length / 4;
+  for (let i = 0; i < data.length; i += 4) {
+    r += data[i];
+    g += data[i + 1];
+    b += data[i + 2];
+  }
+  return [ r / n, g / n, b / n ];
+}
+
+function percentileHist(data, ch, p) {
+  const h = new Uint32Array(256);
+  const n = data.length / 4;
+  for (let i = ch; i < data.length; i += 4) h[data[i]]++;
+  const target = n * p;
+  let c = 0;
+  for (let v = 0; v < 256; v++) {
+    c += h[v];
+    if (c >= target) return v;
+  }
+  return 255;
+}
+
+function grayWorld(d) {
+  const [mr, mg, mb] = meanRGB(d), avg = (mr + mg + mb) / 3;
+  const kr = avg / (mr || 1), kg = avg / (mg || 1), kb = avg / (mb || 1);
+  for (let i = 0; i < d.length; i += 4) {
+    d[i] = clamp(d[i] * kr);
+    d[i + 1] = clamp(d[i + 1] * kg);
+    d[i + 2] = clamp(d[i + 2] * kb);
+  }
+}
+
+function redComp(d, str = 1) {
+  const [mr, mg, mb] = meanRGB(d);
+  const loss = Math.max(0, ((mg + mb) / 2 - mr) / 255);
+  const k = 1 + loss * 2.4 * str;
+  for (let i = 0; i < d.length; i += 4) {
+    const r = d[i], g = d[i + 1];
+    const boosted = 255 * (1 - Math.pow(1 - r / 255, k));
+    d[i] = clamp(boosted + str * .12 * (g - r));
+  }
+}
+
+function autoLevels(d, lowP = .01, highP = .99) {
+  const KNEE = .85;
+  for (let ch = 0; ch < 3; ch++) {
+    const lo = percentileHist(d, ch, lowP);
+    const hi = percentileHist(d, ch, highP);
+    const range = Math.max(1, hi - lo);
+    for (let i = ch; i < d.length; i += 4) {
+      let t = (d[i] - lo) / range;
+      if (t > KNEE) {
+        t = KNEE + (1 - KNEE) * (1 - Math.exp(-(t - KNEE) / (1 - KNEE)));
+      }
+      d[i] = clamp(t * 255);
+    }
+  }
+}
+
+function computeLevelStats(d, w, h, lowP, highP, gainCap, forceConservative) {
+  gainCap = gainCap || 3;
+  const nPix = d.length / 4;
+  let voidCount = 0;
+  for (let i = 0; i < d.length; i += 4) {
+    if (Math.max(d[i], d[i + 1], d[i + 2]) < 12) voidCount++;
+  }
+  const voidFraction = voidCount / nPix;
+  const voidPenalty = clamp01((voidFraction - .15) / .3);
+  const softenedHighP = highP - voidPenalty * (highP - .9);
+  const lows = [], highs = [], ranges = [], fullGains = [];
+  for (let ch = 0; ch < 3; ch++) {
+    const lo = percentileHist(d, ch, lowP);
+    const hi = percentileHist(d, ch, softenedHighP);
+    lows.push(lo);
+    highs.push(hi);
+    const range = Math.max(1, hi - lo);
+    ranges.push(range);
+    fullGains.push(Math.min(255 / range, 15));
+  }
+  const [mr, mg, mb] = meanRGB(d);
+  const gbMean = (mg + mb) / 2 || 1;
+  const gbGain = (fullGains[1] + fullGains[2]) / 2 || 1;
+  const meanRatio = mr / gbMean;
+  const p95 = percentileHist(d, 0, .95);
+  const tailJump = highs[0] - lows[0] > 0 ? (highs[0] - p95) / (highs[0] - lows[0]) : 0;
+  const tailConfidence = clamp01(1 - tailJump * 1.6);
+  const gainRatio = fullGains[0] / gbGain;
+  const gainConfidence = clamp01(1 - (gainRatio - 1.5) / 3.5);
+  const gridN = 8;
+  const bw = Math.ceil(w / gridN), bh = Math.ceil(h / gridN);
+  const blockMax = new Float32Array(gridN * gridN);
+  for (let y = 0; y < h; y++) {
+    const by = Math.min(gridN - 1, Math.floor(y / bh));
+    for (let x = 0; x < w; x++) {
+      const bx = Math.min(gridN - 1, Math.floor(x / bw));
+      const idx = (y * w + x) * 4;
+      const bi = by * gridN + bx;
+      if (d[idx] > blockMax[bi]) blockMax[bi] = d[idx];
+    }
+  }
+  const hotThresh = lows[0] + (highs[0] - lows[0]) * .8;
+  let hotBlocks = 0;
+  for (let i = 0; i < blockMax.length; i++) if (blockMax[i] >= hotThresh) hotBlocks++;
+  const hotBlockFraction = hotBlocks / blockMax.length;
+  const spatialConfidence = clamp01((hotBlockFraction - .08) / .27);
+  const redConfidence = forceConservative ? 0 : Math.min(tailConfidence, gainConfidence, spatialConfidence);
+  const redProtected = redConfidence < .9;
+  const fullGainR = fullGains[0];
+  const effectiveGainR = Math.min(1 + (fullGainR - 1) * redConfidence, gbGain * gainCap);
+  return {
+    lo: [ lows[0], lows[1], lows[2] ],
+    hi: [ highs[0], highs[1], highs[2] ],
+    gain: [ effectiveGainR, fullGains[1], fullGains[2] ],
+    redProtected: redProtected,
+    redConfidence: redConfidence,
+    meanRatio: meanRatio,
+    gainRatio: gainRatio,
+    tailJump: tailJump,
+    voidFraction: voidFraction
+  };
+}
+
+function applyLevelStats(d, stats) {
+  for (let ch = 0; ch < 3; ch++) {
+    const lo = stats.lo[ch], gain = stats.gain[ch];
+    for (let i = ch; i < d.length; i += 4) d[i] = clamp((d[i] - lo) * gain);
+  }
+}
+
+function lerpLevelStats(a, b, t) {
+  if (!a) return b;
+  const lerp = (x, y) => x + (y - x) * t;
+  return {
+    lo: a.lo.map((v, i) => lerp(v, b.lo[i])),
+    hi: a.hi.map((v, i) => lerp(v, b.hi[i])),
+    gain: a.gain.map((v, i) => lerp(v, b.gain[i])),
+    redProtected: b.redProtected,
+    redConfidence: lerp(a.redConfidence, b.redConfidence),
+    meanRatio: lerp(a.meanRatio, b.meanRatio),
+    gainRatio: lerp(a.gainRatio, b.gainRatio),
+    tailJump: lerp(a.tailJump, b.tailJump),
+    voidFraction: lerp(a.voidFraction, b.voidFraction)
+  };
+}
+
+function levelsByPercentiles(d, w, h, lowP, highP, gainCap, forceConservative) {
+  const stats = computeLevelStats(d, w, h, lowP, highP, gainCap, forceConservative);
+  applyLevelStats(d, stats);
+  const out = [ [ stats.lo[0], stats.hi[0] ], [ stats.lo[1], stats.hi[1] ], [ stats.lo[2], stats.hi[2] ] ];
+  out.redProtected = stats.redProtected;
+  out.redConfidence = stats.redConfidence;
+  out.meanRatio = stats.meanRatio;
+  out.gainRatio = stats.gainRatio;
+  out.tailJump = stats.tailJump;
+  out.voidFraction = stats.voidFraction;
+  out._raw = stats;
+  return out;
+}
+
+function clamp01(v) {
+  return v < 0 ? 0 : v > 1 ? 1 : v;
+}
+
+function redRecovery(d, strength) {
+  if (strength <= 0) return;
+  for (let i = 0; i < d.length; i += 4) {
+    const r = d[i], g = d[i + 1], b = d[i + 2];
+    const target = (g + b) / 2;
+    if (target > r) d[i] = clamp(r + strength * (target - r));
+  }
+}
+
+function sigmoidalContrastChannel(d, ch, a, b) {
+  if (a <= 0) return;
+  const s = t => 1 / (1 + Math.exp(a * (b - t)));
+  const s0 = s(0), s1 = s(1);
+  const span = s1 - s0 || 1;
+  for (let i = ch; i < d.length; i += 4) {
+    const x = d[i] / 255;
+    d[i] = clamp((s(x) - s0) / span * 255);
+  }
+}
+
+function boxBlurRGB(src, w, h, radius) {
+  const out = new Float32Array(src.length);
+  const tmp = new Float32Array(src.length);
+  for (let y = 0; y < h; y++) {
+    for (let ch = 0; ch < 3; ch++) {
+      let sum = 0;
+      for (let x = -radius; x <= radius; x++) {
+        const xx = Math.max(0, Math.min(w - 1, x));
+        sum += src[(y * w + xx) * 4 + ch];
+      }
+      for (let x = 0; x < w; x++) {
+        tmp[(y * w + x) * 4 + ch] = sum / (radius * 2 + 1);
+        const xo = Math.max(0, x - radius);
+        const xi = Math.min(w - 1, x + radius + 1);
+        sum -= src[(y * w + xo) * 4 + ch];
+        sum += src[(y * w + xi) * 4 + ch];
+      }
+    }
+  }
+  for (let x = 0; x < w; x++) {
+    for (let ch = 0; ch < 3; ch++) {
+      let sum = 0;
+      for (let y = -radius; y <= radius; y++) {
+        const yy = Math.max(0, Math.min(h - 1, y));
+        sum += tmp[(yy * w + x) * 4 + ch];
+      }
+      for (let y = 0; y < h; y++) {
+        out[(y * w + x) * 4 + ch] = sum / (radius * 2 + 1);
+        const yo = Math.max(0, y - radius);
+        const yi = Math.min(h - 1, y + radius + 1);
+        sum -= tmp[(yo * w + x) * 4 + ch];
+        sum += tmp[(yi * w + x) * 4 + ch];
+      }
+    }
+  }
+  return out;
+}
+
+function retinexLite(d, w, h) {
+  const src = new Float32Array(d.length);
+  for (let i = 0; i < d.length; i++) src[i] = d[i];
+  const base = Math.min(w, h);
+  const scales = [ Math.max(2, Math.round(base / 160)), Math.max(5, Math.round(base / 50)), Math.max(10, Math.round(base / 16)) ];
+  const acc = new Float32Array(d.length);
+  for (const r of scales) {
+    const blur = boxBlurRGB(d, w, h, r);
+    for (let i = 0; i < d.length; i += 4) {
+      for (let ch = 0; ch < 3; ch++) {
+        acc[i + ch] += Math.log(src[i + ch] + 1) - Math.log(blur[i + ch] + 1);
+      }
+    }
+  }
+  const inv = 1 / scales.length;
+  for (let i = 0; i < acc.length; i++) acc[i] *= inv;
+  const n = d.length / 4;
+  const BINS = 1024;
+  for (let ch = 0; ch < 3; ch++) {
+    let mn = Infinity, mx = -Infinity;
+    for (let i = ch; i < acc.length; i += 4) {
+      const v = acc[i];
+      if (v < mn) mn = v;
+      if (v > mx) mx = v;
+    }
+    const span = mx - mn || 1;
+    const hist = new Uint32Array(BINS);
+    for (let i = ch; i < acc.length; i += 4) {
+      hist[Math.min(BINS - 1, Math.floor((acc[i] - mn) / span * BINS))]++;
+    }
+    let c = 0, lo = mn, hi = mx;
+    for (let b = 0; b < BINS; b++) {
+      c += hist[b];
+      if (c >= n * .01) {
+        lo = mn + b / BINS * span;
+        break;
+      }
+    }
+    c = 0;
+    for (let b = BINS - 1; b >= 0; b--) {
+      c += hist[b];
+      if (c >= n * .01) {
+        hi = mn + (b + 1) / BINS * span;
+        break;
+      }
+    }
+    const range = hi - lo || 1;
+    for (let i = ch; i < acc.length; i += 4) {
+      d[i] = clamp((acc[i] - lo) * 255 / range);
+    }
+  }
+  grayWorld(d);
+}
+
+function applyTempTintWater(d, temperature, tint, waterColor) {
+  const temp = temperature / 100, tnt = tint / 100, water = waterColor / 100;
+  for (let i = 0; i < d.length; i += 4) {
+    let r = d[i], g = d[i + 1], b = d[i + 2];
+    r *= 1 + .22 * temp;
+    b *= 1 - .22 * temp;
+    g *= 1 + .04 * temp;
+    g *= 1 - .18 * tnt;
+    r *= 1 + .08 * tnt;
+    b *= 1 + .08 * tnt;
+    g *= 1 - .16 * water;
+    b *= 1 + .16 * water;
+    d[i] = clamp(r);
+    d[i + 1] = clamp(g);
+    d[i + 2] = clamp(b);
+  }
+}
+
+function clarityLocal(d, w, h, strength) {
+  if (strength <= 0) return;
+  const src = new Uint8ClampedArray(d);
+  const radius = Math.max(3, Math.round(Math.min(w, h) / 140));
+  const blur = boxBlurRGB(src, w, h, radius);
+  const k = strength / 100 * 1.6;
+  for (let i = 0; i < d.length; i += 4) {
+    for (let ch = 0; ch < 3; ch++) {
+      d[i + ch] = clamp(d[i + ch] + (d[i + ch] - blur[i + ch]) * k);
+    }
+  }
+}
+
+function applyManual(d, rG, gG, bG, exposure, contrast, gamma, sat, dehaze) {
+  const exp = Math.pow(2, exposure);
+  for (let i = 0; i < d.length; i += 4) {
+    let r = d[i] * rG * exp;
+    let g = d[i + 1] * gG * exp;
+    let b = d[i + 2] * bG * exp;
+    r = (r - 128) * contrast + 128;
+    g = (g - 128) * contrast + 128;
+    b = (b - 128) * contrast + 128;
+    const lum = .2126 * r + .7152 * g + .0722 * b;
+    r = lum + (r - lum) * sat;
+    g = lum + (g - lum) * sat;
+    b = lum + (b - lum) * sat;
+    const black = 18 * dehaze;
+    r = (r - black) * 255 / Math.max(1, 255 - black);
+    g = (g - black) * 255 / Math.max(1, 255 - black);
+    b = (b - black) * 255 / Math.max(1, 255 - black);
+    r = 255 * Math.pow(clamp(r) / 255, 1 / gamma);
+    g = 255 * Math.pow(clamp(g) / 255, 1 / gamma);
+    b = 255 * Math.pow(clamp(b) / 255, 1 / gamma);
+    d[i] = clamp(r);
+    d[i + 1] = clamp(g);
+    d[i + 2] = clamp(b);
+  }
+}
+
+function runClearUW(imageData, params, precomputedStats) {
+  const out = new ImageData(new Uint8ClampedArray(imageData.data), imageData.width, imageData.height);
+  const d = out.data, m = params.method;
+  let lastThresholds = null;
+  if (m === "gray") grayWorld(d);
+  if (m === "red") {
+    redComp(d, 1.2);
+    grayWorld(d);
+  }
+  if (m === "levels") autoLevels(d, .01, .99);
+  if (m === "retinex") retinexLite(d, out.width, out.height);
+  if (m === "auto") {
+    redComp(d, 1);
+    grayWorld(d);
+    autoLevels(d, .01, .99);
+  }
+  if (m === "clearuw") {
+    if (precomputedStats) {
+      applyLevelStats(d, precomputedStats);
+      lastThresholds = precomputedStats;
+    } else {
+      lastThresholds = levelsByPercentiles(d, imageData.width, imageData.height, params.dpLow / 100, params.dpHigh / 100, params.redGainCap, params.forceConservative);
+    }
+  }
+  if (m === "clearuw" && params.redBlendOriginal > 0) {
+    const raw = imageData.data;
+    const mix = params.redBlendOriginal / 100;
+    for (let i = 0; i < d.length; i += 4) d[i] = d[i] * (1 - mix) + raw[i] * mix;
+  }
+  if (m !== "original") {
+    if (params.redAdd > 0) redRecovery(d, params.redAdd);
+    if (params.redCurve > 0) sigmoidalContrastChannel(d, 0, params.redCurve, params.redCurveMid);
+    if (params.extrasEnabled) {
+      applyTempTintWater(d, params.temperature, params.tint, params.waterColor);
+      applyManual(d, params.rGain, params.gGain, params.bGain, params.exposure, params.contrast, params.gamma, params.sat, params.dehaze);
+      clarityLocal(d, out.width, out.height, params.clarity);
+    }
+  }
+  return {
+    imageData: out,
+    thresholds: lastThresholds,
+    means: meanRGB(d)
+  };
+}
+
+const state = {
+  images: [],
+  activeId: null,
+  zoom: 1,
+  panX: 0,
+  panY: 0,
+  splitPct: 50,
+  extrasEnabled: false,
+  conservativeByImage: {}
+};
+
+const els = {
+  viewport: document.getElementById("viewport"),
+  emptyMsg: document.getElementById("emptyMsg"),
+  stage: document.getElementById("stage"),
+  canvasBefore: document.getElementById("canvasBefore"),
+  canvasAfter: document.getElementById("canvasAfter"),
+  divider: document.getElementById("divider"),
+  badgeBefore: document.getElementById("badgeBefore"),
+  badgeAfter: document.getElementById("badgeAfter"),
+  thumbStrip: document.getElementById("thumbStrip"),
+  thumbAdd: document.getElementById("thumbAdd"),
+  fileInput: document.getElementById("fileInputHidden"),
+  zoomLabel: document.getElementById("zoomLabel"),
+  dimsLabel: document.getElementById("dimsLabel"),
+  status: document.getElementById("status"),
+  statMeans: document.getElementById("statMeans"),
+  statThresh: document.getElementById("statThresh"),
+  extraBlock: document.getElementById("extraBlock"),
+  enableExtras: document.getElementById("enableExtras")
+};
+
+const ctxBefore = els.canvasBefore.getContext("2d");
+
+const ctxAfter = els.canvasAfter.getContext("2d");
+
+const rangeIds = [ "dpLow", "dpHigh", "redAdd", "redCurve", "redCurveMid", "redGainCap", "redBlendOriginal", "temperature", "tint", "waterColor", "clarity", "rGain", "gGain", "bGain", "sat", "exposure", "contrast", "gamma", "dehaze" ];
+
+const formatters = {
+  dpLow: v => (+v).toFixed(1) + "%",
+  dpHigh: v => (+v).toFixed(1) + "%",
+  redAdd: v => (+v).toFixed(2),
+  redCurve: v => (+v).toFixed(1),
+  redCurveMid: v => (+v).toFixed(2),
+  redGainCap: v => (+v).toFixed(1) + "×",
+  redBlendOriginal: v => Math.round(v) + "%",
+  temperature: v => Math.round(v),
+  tint: v => Math.round(v),
+  waterColor: v => Math.round(v),
+  clarity: v => Math.round(v),
+  rGain: v => (+v).toFixed(2),
+  gGain: v => (+v).toFixed(2),
+  bGain: v => (+v).toFixed(2),
+  sat: v => (+v).toFixed(2),
+  exposure: v => (+v).toFixed(1),
+  contrast: v => (+v).toFixed(2),
+  gamma: v => (+v).toFixed(2),
+  dehaze: v => (+v).toFixed(2)
+};
+
+function updateLabels() {
+  rangeIds.forEach(id => {
+    const el = document.getElementById(id);
+    const lbl = document.getElementById("v-" + id);
+    if (el && lbl) lbl.textContent = formatters[id](el.value);
+  });
+}
+
+rangeIds.forEach(id => {
+  document.getElementById(id).addEventListener("input", () => {
+    updateLabels();
+    scheduleProcess();
+  });
+  document.getElementById(id).addEventListener("wheel", ev => {
+    if (!ev.shiftKey) return;
+    ev.preventDefault();
+    const sl = document.getElementById(id);
+    const step = parseFloat(sl.step) || 1, min = parseFloat(sl.min), max = parseFloat(sl.max);
+    const dir = ev.deltaY < 0 ? 1 : -1;
+    sl.value = Math.max(min, Math.min(max, parseFloat(sl.value) + dir * step));
+    updateLabels();
+    scheduleProcess();
+  }, {
+    passive: false
+  });
+});
+
+document.getElementById("method").addEventListener("change", scheduleProcess);
+
+els.enableExtras.addEventListener("click", () => {
+  state.extrasEnabled = !state.extrasEnabled;
+  els.enableExtras.classList.toggle("on", state.extrasEnabled);
+  els.extraBlock.classList.toggle("enabled", state.extrasEnabled);
+  scheduleProcess();
+});
+
+const forceConsEl = document.getElementById("forceConservative");
+
+forceConsEl.addEventListener("click", () => {
+  const on = !forceConsEl.classList.contains("on");
+  forceConsEl.classList.toggle("on", on);
+  if (state.activeId) state.conservativeByImage[state.activeId] = on;
+  scheduleProcess();
+});
+
+document.getElementById("dpStandard").addEventListener("click", () => {
+  document.getElementById("method").value = "clearuw";
+  setVal("dpLow", .5);
+  setVal("dpHigh", 99.7);
+  updateLabels();
+  scheduleProcess();
+});
+
+document.getElementById("dpStrong").addEventListener("click", () => {
+  document.getElementById("method").value = "clearuw";
+  setVal("dpLow", .5);
+  setVal("dpHigh", 95);
+  updateLabels();
+  scheduleProcess();
+});
+
+function setVal(id, v) {
+  document.getElementById(id).value = v;
+}
+
+document.querySelectorAll("[data-preset]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const p = btn.dataset.preset;
+    setVal("rGain", 1);
+    setVal("gGain", 1);
+    setVal("bGain", 1);
+    setVal("sat", 1);
+    setVal("exposure", 0);
+    setVal("contrast", 1);
+    setVal("gamma", 1);
+    setVal("dehaze", 0);
+    setVal("redAdd", 0);
+    setVal("redCurve", 0);
+    setVal("redCurveMid", .63);
+    setVal("temperature", 0);
+    setVal("tint", 0);
+    setVal("waterColor", 0);
+    setVal("clarity", 0);
+    if (p === "shallow") {
+      document.getElementById("method").value = "auto";
+      setVal("sat", 1.08);
+      setVal("contrast", 1.05);
+      setVal("bGain", .98);
+    }
+    if (p === "medium") {
+      document.getElementById("method").value = "auto";
+      setVal("sat", 1.12);
+      setVal("contrast", 1.12);
+      setVal("gamma", 1.03);
+    }
+    if (p === "deep") {
+      document.getElementById("method").value = "clearuw";
+      setVal("dpLow", .5);
+      setVal("dpHigh", 99.7);
+      setVal("redAdd", .45);
+      setVal("temperature", 10);
+      setVal("clarity", 12);
+    }
+    if (p === "green") {
+      document.getElementById("method").value = "clearuw";
+      setVal("tint", 12);
+      setVal("waterColor", 20);
+      setVal("clarity", 10);
+    }
+    if (p === "clearuw") {
+      document.getElementById("method").value = "clearuw";
+      setVal("dpLow", .5);
+      setVal("dpHigh", 99.7);
+    }
+    if (p === "clearuwStrong") {
+      document.getElementById("method").value = "clearuw";
+      setVal("dpLow", .5);
+      setVal("dpHigh", 95);
+      setVal("redCurve", 5);
+      setVal("redCurveMid", .63);
+    }
+    updateLabels();
+    scheduleProcess();
+    setStatus("Preset aplicat: " + btn.textContent);
+  });
+});
+
+document.getElementById("btnReset").addEventListener("click", () => {
+  document.getElementById("method").value = "clearuw";
+  state.extrasEnabled = false;
+  els.enableExtras.classList.remove("on");
+  els.extraBlock.classList.remove("enabled");
+  setVal("dpLow", .5);
+  setVal("dpHigh", 99.7);
+  setVal("redAdd", 0);
+  setVal("redCurve", 0);
+  setVal("redCurveMid", .63);
+  setVal("redGainCap", 3);
+  setVal("redBlendOriginal", 0);
+  if (state.activeId) {
+    delete state.conservativeByImage[state.activeId];
+    document.getElementById("forceConservative").classList.remove("on");
+  }
+  setVal("temperature", 0);
+  setVal("tint", 0);
+  setVal("waterColor", 0);
+  setVal("clarity", 0);
+  setVal("rGain", 1);
+  setVal("gGain", 1);
+  setVal("bGain", 1);
+  setVal("sat", 1);
+  setVal("exposure", 0);
+  setVal("contrast", 1);
+  setVal("gamma", 1);
+  setVal("dehaze", 0);
+  updateLabels();
+  scheduleProcess();
+  setStatus("Resetat la ClearUW Auto standard.");
+});
+
+updateLabels();
+
+els.fileInput.addEventListener("change", e => handleFiles(e.target.files));
+
+document.getElementById("fileInputEmpty").addEventListener("change", e => handleFiles(e.target.files));
+
+els.viewport.addEventListener("dragover", e => e.preventDefault());
+
+els.viewport.addEventListener("drop", e => {
+  e.preventDefault();
+  if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
+});
+
+document.body.addEventListener("dragover", e => e.preventDefault());
+
+document.body.addEventListener("drop", e => {
+  e.preventDefault();
+  if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
+});
+
+function handleFiles(fileList) {
+  const files = [ ...fileList ].filter(file => file.type.startsWith("image/"));
+  if (!files.length) return;
+  const batch = {
+    slots: new Array(files.length).fill(null),
+    pending: files.length,
+    keepActive: !!state.activeId
+  };
+  files.forEach((file, index) => {
+    const id = "img_" + Date.now() + "_" + index + "_" + Math.random().toString(36).slice(2, 7);
+    const img = new Image;
+    img.onload = () => registerImage(id, file.name, img, batch, index);
+    img.onerror = () => {
+      batch.pending--;
+      setStatus("Nu am putut citi fișierul: " + file.name);
+      pickFromBatch(batch);
+    };
+    img.src = URL.createObjectURL(file);
+  });
+}
+
+// Show the first file the user picked, not whichever one the browser happened to
+// decode first — otherwise the view jumps around while a batch is still loading.
+function pickFromBatch(batch) {
+  if (batch.keepActive) return;
+  const fallback = batch.slots.find(Boolean);
+  if (!fallback) return;
+  if (!batch.slots[0] && batch.pending > 0) return;
+  batch.keepActive = true;
+  setActive((batch.slots[0] || fallback).id);
+}
+
+// Files decode in whatever order the browser finishes them, so slot each record
+// at its original position instead of appending on arrival.
+function insertRecord(rec, batch, index) {
+  if (!batch) {
+    state.images.push(rec);
+    return null;
+  }
+  batch.slots[index] = rec;
+  let next = null;
+  for (let i = index + 1; i < batch.slots.length; i++) {
+    if (batch.slots[i]) {
+      next = batch.slots[i];
+      break;
+    }
+  }
+  const at = next ? state.images.indexOf(next) : -1;
+  if (at < 0) state.images.push(rec); else state.images.splice(at, 0, rec);
+  return next;
+}
+
+function registerImage(id, name, img, batch, index) {
+  const scale = Math.min(1, WORK_MAX_DIM / Math.max(img.width, img.height));
+  const w = Math.round(img.width * scale), h = Math.round(img.height * scale);
+  const workCanvas = document.createElement("canvas");
+  workCanvas.width = w;
+  workCanvas.height = h;
+  const workCtx = workCanvas.getContext("2d", {
+    willReadFrequently: true
+  });
+  workCtx.drawImage(img, 0, 0, w, h);
+  const workData = workCtx.getImageData(0, 0, w, h);
+  const thumbCanvas = document.createElement("canvas");
+  thumbCanvas.width = 100;
+  thumbCanvas.height = 100;
+  const tctx = thumbCanvas.getContext("2d");
+  const s = Math.max(100 / img.width, 100 / img.height);
+  const tw = img.width * s, th = img.height * s;
+  tctx.drawImage(img, (100 - tw) / 2, (100 - th) / 2, tw, th);
+  const rec = {
+    id: id,
+    name: name,
+    fullImg: img,
+    workData: workData,
+    thumbURL: thumbCanvas.toDataURL()
+  };
+  const next = insertRecord(rec, batch, index);
+  addThumb(rec, next);
+  if (!batch) {
+    setActive(id);
+    return;
+  }
+  batch.pending--;
+  pickFromBatch(batch);
+}
+
+function addThumb(rec, before) {
+  const t = document.createElement("div");
+  t.className = "thumb";
+  t.dataset.id = rec.id;
+  t.innerHTML = `<img src="${rec.thumbURL}"><div class="rm">✕</div>`;
+  t.addEventListener("click", e => {
+    if (e.target.classList.contains("rm")) {
+      removeImage(rec.id, t);
+      e.stopPropagation();
+      return;
+    }
+    setActive(rec.id);
+  });
+  const ref = before ? els.thumbStrip.querySelector('.thumb[data-id="' + before.id + '"]') : null;
+  els.thumbStrip.insertBefore(t, ref || els.thumbAdd);
+}
+
+function removeImage(id, node) {
+  state.images = state.images.filter(i => i.id !== id);
+  node.remove();
+  if (state.activeId === id) {
+    if (state.images.length) setActive(state.images[0].id); else {
+      state.activeId = null;
+      els.stage.style.display = "none";
+      els.emptyMsg.style.display = "flex";
+      els.viewport.classList.add("empty");
+      els.divider.style.display = "none";
+      els.badgeBefore.style.display = "none";
+      els.badgeAfter.style.display = "none";
+      els.dimsLabel.textContent = "— × —";
+      els.statMeans.textContent = "—";
+      els.statThresh.textContent = "";
+    }
+  }
+}
+
+function setActive(id) {
+  state.activeId = id;
+  document.querySelectorAll(".thumb").forEach(t => t.classList.toggle("active", t.dataset.id === id));
+  const activeThumb = els.thumbStrip.querySelector('.thumb[data-id="' + id + '"]');
+  if (activeThumb && activeThumb.scrollIntoView) {
+    activeThumb.scrollIntoView({
+      block: "nearest",
+      inline: "center",
+      behavior: "smooth"
+    });
+  }
+  const rec = state.images.find(i => i.id === id);
+  if (!rec) return;
+  els.emptyMsg.style.display = "none";
+  els.viewport.classList.remove("empty");
+  els.stage.style.display = "block";
+  els.divider.style.display = "block";
+  els.badgeBefore.style.display = "block";
+  els.badgeAfter.style.display = "block";
+  els.dimsLabel.textContent = `${rec.fullImg.width} × ${rec.fullImg.height}`;
+  const forceConsEl = document.getElementById("forceConservative");
+  const isCons = !!state.conservativeByImage[id];
+  forceConsEl.classList.toggle("on", isCons);
+  els.canvasBefore.width = rec.workData.width;
+  els.canvasBefore.height = rec.workData.height;
+  els.canvasAfter.width = rec.workData.width;
+  els.canvasAfter.height = rec.workData.height;
+  ctxBefore.putImageData(rec.workData, 0, 0);
+  resetView();
+  scheduleProcess();
+}
+
+function clampPan() {
+  const rect = els.viewport.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  const minX = Math.min(0, rect.width - rect.width * state.zoom);
+  const minY = Math.min(0, rect.height - rect.height * state.zoom);
+  state.panX = Math.min(0, Math.max(minX, state.panX));
+  state.panY = Math.min(0, Math.max(minY, state.panY));
+}
+
+function applyTransform() {
+  clampPan();
+  document.getElementById("stage").style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${state.zoom})`;
+  els.zoomLabel.textContent = Math.round(state.zoom * 100) + "%";
+  updateSplit();
+}
+
+function resetView() {
+  state.zoom = 1;
+  state.panX = 0;
+  state.panY = 0;
+  applyTransform();
+}
+
+function zoomAboutCentre(factor) {
+  const newZoom = Math.min(6, Math.max(1, state.zoom * factor));
+  if (newZoom === state.zoom) return;
+  const rect = els.viewport.getBoundingClientRect();
+  const cx = rect.width / 2, cy = rect.height / 2;
+  const ratio = newZoom / state.zoom;
+  state.panX = cx - (cx - state.panX) * ratio;
+  state.panY = cy - (cy - state.panY) * ratio;
+  state.zoom = newZoom;
+  if (state.zoom === 1) {
+    state.panX = 0;
+    state.panY = 0;
+  }
+  applyTransform();
+}
+
+document.getElementById("btnZoomIn").addEventListener("click", () => zoomAboutCentre(1.3));
+
+document.getElementById("btnZoomOut").addEventListener("click", () => zoomAboutCentre(1 / 1.3));
+
+document.getElementById("btnZoomReset").addEventListener("click", resetView);
+
+els.viewport.addEventListener("wheel", e => {
+  if (!state.activeId) return;
+  e.preventDefault();
+  const delta = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+  const newZoom = Math.min(6, Math.max(1, state.zoom * delta));
+  if (newZoom === state.zoom) return;
+  const rect = els.viewport.getBoundingClientRect();
+  const cx = e.clientX - rect.left;
+  const cy = e.clientY - rect.top;
+  const ratio = newZoom / state.zoom;
+  state.panX = cx - (cx - state.panX) * ratio;
+  state.panY = cy - (cy - state.panY) * ratio;
+  state.zoom = newZoom;
+  if (state.zoom === 1) {
+    state.panX = 0;
+    state.panY = 0;
+  }
+  applyTransform();
+}, {
+  passive: false
+});
+
+els.viewport.addEventListener("dblclick", e => {
+  if (!state.activeId) return;
+  e.preventDefault();
+  resetView();
+});
+
+let panning = false, panStart = {
+  x: 0,
+  y: 0
+}, panOrigin = {
+  x: 0,
+  y: 0
+};
+
+els.viewport.addEventListener("pointerdown", e => {
+  if (state.zoom <= 1 || !state.activeId || e.target.closest(".handle")) return;
+  panning = true;
+  els.viewport.classList.add("panning");
+  panStart = {
+    x: e.clientX,
+    y: e.clientY
+  };
+  panOrigin = {
+    x: state.panX,
+    y: state.panY
+  };
+  els.viewport.setPointerCapture(e.pointerId);
+});
+
+els.viewport.addEventListener("pointermove", e => {
+  if (!panning) return;
+  state.panX = panOrigin.x + (e.clientX - panStart.x);
+  state.panY = panOrigin.y + (e.clientY - panStart.y);
+  applyTransform();
+});
+
+[ "pointerup", "pointercancel", "pointerleave" ].forEach(evt => els.viewport.addEventListener(evt, () => {
+  panning = false;
+  els.viewport.classList.remove("panning");
+}));
+
+const handle = els.divider.querySelector(".handle");
+
+let dragging = false;
+
+function updateSplit() {
+  els.canvasAfter.style.clipPath = `inset(0 0 0 ${state.splitPct}%)`;
+  const rect = els.viewport.getBoundingClientRect();
+  const screenX = state.panX + state.splitPct / 100 * rect.width * state.zoom;
+  els.divider.style.left = screenX + "px";
+}
+
+function setSplitFromPointer(clientX) {
+  const rect = els.viewport.getBoundingClientRect();
+  const local = (clientX - rect.left - state.panX) / (rect.width * state.zoom);
+  state.splitPct = Math.max(0, Math.min(100, local * 100));
+  updateSplit();
+}
+
+handle.addEventListener("pointerdown", e => {
+  dragging = true;
+  handle.setPointerCapture(e.pointerId);
+  e.stopPropagation();
+});
+
+handle.addEventListener("pointermove", e => {
+  if (dragging) setSplitFromPointer(e.clientX);
+});
+
+[ "pointerup", "pointercancel" ].forEach(ev => handle.addEventListener(ev, () => dragging = false));
+
+els.viewport.addEventListener("pointerdown", e => {
+  if (!state.activeId || state.zoom > 1 || e.target.closest(".handle")) return;
+  dragging = true;
+  els.viewport.setPointerCapture(e.pointerId);
+  setSplitFromPointer(e.clientX);
+});
+
+els.viewport.addEventListener("pointermove", e => {
+  if (dragging) setSplitFromPointer(e.clientX);
+});
+
+[ "pointerup", "pointercancel", "pointerleave" ].forEach(ev => els.viewport.addEventListener(ev, () => dragging = false));
+
+window.addEventListener("resize", updateSplit);
+
+function getParams() {
+  return {
+    method: document.getElementById("method").value,
+    dpLow: +document.getElementById("dpLow").value,
+    dpHigh: +document.getElementById("dpHigh").value,
+    redAdd: +document.getElementById("redAdd").value,
+    redCurve: +document.getElementById("redCurve").value,
+    redCurveMid: +document.getElementById("redCurveMid").value,
+    redGainCap: +document.getElementById("redGainCap").value,
+    redBlendOriginal: +document.getElementById("redBlendOriginal").value,
+    forceConservative: !!state.conservativeByImage[state.activeId],
+    extrasEnabled: state.extrasEnabled,
+    temperature: +document.getElementById("temperature").value,
+    tint: +document.getElementById("tint").value,
+    waterColor: +document.getElementById("waterColor").value,
+    clarity: +document.getElementById("clarity").value,
+    rGain: +document.getElementById("rGain").value,
+    gGain: +document.getElementById("gGain").value,
+    bGain: +document.getElementById("bGain").value,
+    sat: +document.getElementById("sat").value,
+    exposure: +document.getElementById("exposure").value,
+    contrast: +document.getElementById("contrast").value,
+    gamma: +document.getElementById("gamma").value,
+    dehaze: +document.getElementById("dehaze").value
+  };
+}
+
+function scheduleProcess() {
+  if (!state.activeId) return;
+  cancelAnimationFrame(scheduleProcess._raf);
+  scheduleProcess._raf = requestAnimationFrame(runPreview);
+}
+
+function runPreview() {
+  const rec = state.images.find(i => i.id === state.activeId);
+  if (!rec) return;
+  const params = getParams();
+  const result = runClearUW(rec.workData, params);
+  ctxAfter.putImageData(result.imageData, 0, 0);
+  const [r, g, b] = result.means;
+  els.statMeans.textContent = `${r.toFixed(0)} / ${g.toFixed(0)} / ${b.toFixed(0)}`;
+  if (result.thresholds) {
+    const [R, G, B] = result.thresholds;
+    const t = result.thresholds;
+    const warn = t.redProtected ? ` ⚠️ roșu limitat (încredere ${Math.round(t.redConfidence * 100)}%, gain cerut ${t.gainRatio.toFixed(1)}×)` : "";
+    els.statThresh.textContent = `R ${R[0]}→${R[1]} | G ${G[0]}→${G[1]} | B ${B[0]}→${B[1]}${warn}`;
+  } else els.statThresh.textContent = "";
+}
+
+document.getElementById("btnDownload").addEventListener("click", () => {
+  const rec = state.images.find(i => i.id === state.activeId);
+  if (!rec) {
+    setStatus("Încarcă o poză mai întâi.");
+    return;
+  }
+  setStatus("Procesez la rezoluție completă...");
+  setTimeout(() => {
+    const full = document.createElement("canvas");
+    full.width = rec.fullImg.width;
+    full.height = rec.fullImg.height;
+    const fctx = full.getContext("2d", {
+      willReadFrequently: true
+    });
+    fctx.drawImage(rec.fullImg, 0, 0);
+    const fullData = fctx.getImageData(0, 0, full.width, full.height);
+    const params = getParams();
+    const result = runClearUW(fullData, params);
+    fctx.putImageData(result.imageData, 0, 0);
+    full.toBlob(blob => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = rec.name.replace(/\.[^.]+$/, "") + "_clearuw.jpg";
+      a.click();
+      setStatus("Descărcat: " + a.download);
+    }, "image/jpeg", .94);
+  }, 30);
+});
+
+function setStatus(msg) {
+  els.status.textContent = msg;
+}
+
+const vEls = {
+  tabFoto: document.getElementById("tabFoto"),
+  tabVideo: document.getElementById("tabVideo"),
+  fotoViewer: document.getElementById("fotoViewer"),
+  videoViewer: document.getElementById("videoViewer"),
+  photoExportRow: document.getElementById("photoExportRow"),
+  viewport: document.getElementById("videoViewport"),
+  emptyMsg: document.getElementById("videoEmptyMsg"),
+  stage: document.getElementById("videoStage"),
+  canvasBefore: document.getElementById("videoCanvasBefore"),
+  canvasAfter: document.getElementById("videoCanvasAfter"),
+  divider: document.getElementById("videoDivider"),
+  badgeBefore: document.getElementById("videoBadgeBefore"),
+  badgeAfter: document.getElementById("videoBadgeAfter"),
+  scrub: document.getElementById("videoScrub"),
+  playBtn: document.getElementById("btnVideoPlay"),
+  timeLabel: document.getElementById("videoTimeLabel"),
+  dimsLabel: document.getElementById("videoDimsLabel"),
+  recalibChip: document.getElementById("recalibChip"),
+  loadBtn: document.getElementById("btnLoadVideo"),
+  exportBtn: document.getElementById("btnExportVideo"),
+  exportProgress: document.getElementById("videoExportProgress"),
+  exportProgressLabel: document.getElementById("exportProgressLabel"),
+  statMeans: document.getElementById("videoStatMeans"),
+  statThresh: document.getElementById("videoStatThresh")
+};
+
+const vCtxBefore = vEls.canvasBefore.getContext("2d");
+
+const vCtxAfter = vEls.canvasAfter.getContext("2d", {
+  willReadFrequently: true
+});
+
+const vstate = {
+  videoEl: null,
+  fileName: "",
+  playing: false,
+  scrubbing: false,
+  currentStats: null,
+  targetStats: null,
+  smoothT: 0,
+  RECALIB_EVERY_MS: 700,
+  SMOOTH_DURATION_MS: 500,
+  lastRecalibAt: -Infinity,
+  proxyCanvas: document.createElement("canvas"),
+  splitPct: 50,
+  rafId: null,
+  exporting: false
+};
+
+vstate.proxyCanvas.width = 240;
+
+vstate.proxyCanvas.height = 180;
+
+const vProxyCtx = vstate.proxyCanvas.getContext("2d", {
+  willReadFrequently: true
+});
+
+vEls.tabFoto.addEventListener("click", () => {
+  vEls.tabFoto.classList.add("active");
+  vEls.tabVideo.classList.remove("active");
+  vEls.fotoViewer.classList.remove("hidden");
+  vEls.videoViewer.classList.add("hidden");
+  vEls.photoExportRow.style.display = "flex";
+  pauseVideo();
+  updateSplit();
+});
+
+vEls.tabVideo.addEventListener("click", () => {
+  vEls.tabVideo.classList.add("active");
+  vEls.tabFoto.classList.remove("active");
+  vEls.videoViewer.classList.remove("hidden");
+  vEls.fotoViewer.classList.add("hidden");
+  vEls.photoExportRow.style.display = "none";
+  updateVideoSplit();
+});
+
+const videoFileInput = document.getElementById("videoFileInputEl");
+
+videoFileInput.addEventListener("change", e => {
+  if (e.target.files[0]) loadVideoFile(e.target.files[0]);
+});
+
+document.getElementById("videoFileInputEmpty").addEventListener("change", e => {
+  if (e.target.files[0]) loadVideoFile(e.target.files[0]);
+});
+
+vEls.viewport.addEventListener("dragover", e => e.preventDefault());
+
+vEls.viewport.addEventListener("drop", e => {
+  e.preventDefault();
+  if (e.dataTransfer.files[0]) loadVideoFile(e.dataTransfer.files[0]);
+});
+
+function loadVideoFile(file) {
+  pauseVideo();
+  vstate.fileName = file.name;
+  const url = URL.createObjectURL(file);
+  const v = document.createElement("video");
+  v.src = url;
+  v.muted = false;
+  v.playsInline = true;
+  v.addEventListener("loadedmetadata", () => {
+    vstate.videoEl = v;
+    vEls.canvasBefore.width = vEls.canvasAfter.width = v.videoWidth;
+    vEls.canvasBefore.height = vEls.canvasAfter.height = v.videoHeight;
+    vEls.dimsLabel.textContent = `${v.videoWidth} × ${v.videoHeight}`;
+    vEls.emptyMsg.style.display = "none";
+    vEls.viewport.classList.remove("empty");
+    vEls.stage.style.display = "block";
+    vEls.badgeBefore.style.display = "block";
+    vEls.badgeAfter.style.display = "block";
+    vEls.divider.style.display = "block";
+    vstate.currentStats = null;
+    vstate.targetStats = null;
+    vstate.lastRecalibAt = -Infinity;
+    updateVideoSplit();
+    (async () => {
+      await seekToWithTimeout(v, 0, 1200);
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      recalibrate(true);
+      drawVideoFrame();
+      v.addEventListener("seeked", () => {
+        if (!vstate.playing) drawVideoFrame();
+      });
+    })();
+  });
+}
+
+vEls.playBtn.addEventListener("click", () => {
+  if (!vstate.videoEl) return;
+  if (vstate.playing) pauseVideo(); else playVideo();
+});
+
+function playVideo() {
+  if (!vstate.videoEl) return;
+  vstate.videoEl.play();
+  vstate.playing = true;
+  vEls.playBtn.textContent = "⏸";
+  loop();
+}
+
+function pauseVideo() {
+  if (vstate.videoEl) vstate.videoEl.pause();
+  vstate.playing = false;
+  if (vEls.playBtn) vEls.playBtn.textContent = "▶";
+  if (vstate.rafId) cancelAnimationFrame(vstate.rafId);
+}
+
+function fmtTime(s) {
+  s = Math.max(0, s | 0);
+  return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+}
+
+function loop() {
+  if (!vstate.playing) return;
+  const v = vstate.videoEl;
+  vEls.scrub.value = Math.round(v.currentTime / (v.duration || 1) * 1e3);
+  vEls.timeLabel.textContent = fmtTime(v.currentTime) + " / " + fmtTime(v.duration);
+  const now = performance.now();
+  if (now - vstate.lastRecalibAt > vstate.RECALIB_EVERY_MS) recalibrate(false);
+  drawVideoFrame();
+  if (v.ended) {
+    pauseVideo();
+  } else vstate.rafId = requestAnimationFrame(loop);
+}
+
+vEls.scrub.addEventListener("input", () => {
+  if (!vstate.videoEl) return;
+  vstate.scrubbing = true;
+  vstate.videoEl.currentTime = vEls.scrub.value / 1e3 * vstate.videoEl.duration;
+});
+
+vstate_scrub_seeked_hookup();
+
+function vstate_scrub_seeked_hookup() {
+  vEls.scrub.addEventListener("change", () => {
+    if (vstate.videoEl && !vstate.playing) drawVideoFrame();
+    vstate.scrubbing = false;
+  });
+}
+
+function recalibrate(immediate) {
+  const v = vstate.videoEl;
+  if (!v) return;
+  try {
+    vProxyCtx.drawImage(v, 0, 0, vstate.proxyCanvas.width, vstate.proxyCanvas.height);
+    const proxyData = vProxyCtx.getImageData(0, 0, vstate.proxyCanvas.width, vstate.proxyCanvas.height);
+    let maxVal = 0;
+    for (let i = 0; i < proxyData.data.length; i += 4) {
+      const m = Math.max(proxyData.data[i], proxyData.data[i + 1], proxyData.data[i + 2]);
+      if (m > maxVal) maxVal = m;
+      if (maxVal > 40) break;
+    }
+    if (maxVal < 40) {
+      vEls.recalibChip.textContent = "se calibrează...";
+      return;
+    }
+    const p = getParams();
+    const newStats = computeLevelStats(proxyData.data, proxyData.width, proxyData.height, p.dpLow / 100, p.dpHigh / 100, p.redGainCap, p.forceConservative);
+    vstate.lastRecalibAt = performance.now();
+    if (immediate || !vstate.currentStats) {
+      vstate.currentStats = newStats;
+      vstate.targetStats = newStats;
+      vstate.smoothStart = null;
+    } else {
+      vstate.smoothFrom = vstate.currentStats;
+      vstate.targetStats = newStats;
+      vstate.smoothStart = performance.now();
+    }
+    vEls.recalibChip.textContent = "calibrat · încredere " + Math.round(newStats.redConfidence * 100) + "%";
+  } catch (err) {
+    vEls.recalibChip.textContent = "eroare: " + err.message;
+  }
+}
+
+function getCurrentSmoothedStats() {
+  if (!vstate.targetStats) return null;
+  if (!vstate.smoothStart) return vstate.targetStats;
+  const t = clamp01((performance.now() - vstate.smoothStart) / vstate.SMOOTH_DURATION_MS);
+  return lerpLevelStats(vstate.smoothFrom, vstate.targetStats, t);
+}
+
+function drawVideoFrame() {
+  const v = vstate.videoEl;
+  if (!v) return;
+  try {
+    vCtxBefore.drawImage(v, 0, 0, vEls.canvasBefore.width, vEls.canvasBefore.height);
+    const stats = getCurrentSmoothedStats();
+    const params = getParams();
+    vCtxAfter.drawImage(v, 0, 0, vEls.canvasAfter.width, vEls.canvasAfter.height);
+    const srcData = vCtxAfter.getImageData(0, 0, vEls.canvasAfter.width, vEls.canvasAfter.height);
+    const result = runClearUW(srcData, params, params.method === "clearuw" ? stats : null);
+    vCtxAfter.putImageData(result.imageData, 0, 0);
+    if (result.thresholds) {
+      const t = result.thresholds;
+      const [r, g, b] = meanRGB(result.imageData.data);
+      vEls.statMeans.textContent = `${r.toFixed(0)} / ${g.toFixed(0)} / ${b.toFixed(0)}`;
+      const warn = t.redProtected ? ` ⚠️ roșu limitat (încredere ${Math.round(t.redConfidence * 100)}%)` : "";
+      vEls.statThresh.textContent = `R ${t.lo[0].toFixed(0)}→${t.hi[0].toFixed(0)} | G ${t.lo[1].toFixed(0)}→${t.hi[1].toFixed(0)} | B ${t.lo[2].toFixed(0)}→${t.hi[2].toFixed(0)}${warn}`;
+    }
+    if (!vstate.scrubbing) vEls.timeLabel.textContent = fmtTime(v.currentTime) + " / " + fmtTime(v.duration);
+  } catch (err) {
+    vEls.statThresh.textContent = "eroare la procesare: " + err.message;
+  }
+}
+
+const vHandle = vEls.divider.querySelector(".handle");
+
+let vDragging = false;
+
+function updateVideoSplit() {
+  vEls.canvasAfter.style.clipPath = `inset(0 0 0 ${vstate.splitPct}%)`;
+  vEls.divider.style.left = vstate.splitPct + "%";
+}
+
+function setVideoSplitFromPointer(clientX) {
+  const rect = vEls.viewport.getBoundingClientRect();
+  vstate.splitPct = Math.max(0, Math.min(100, (clientX - rect.left) / rect.width * 100));
+  updateVideoSplit();
+}
+
+vHandle.addEventListener("pointerdown", e => {
+  vDragging = true;
+  vHandle.setPointerCapture(e.pointerId);
+  e.stopPropagation();
+});
+
+vHandle.addEventListener("pointermove", e => {
+  if (vDragging) setVideoSplitFromPointer(e.clientX);
+});
+
+[ "pointerup", "pointercancel" ].forEach(ev => vHandle.addEventListener(ev, () => vDragging = false));
+
+vEls.viewport.addEventListener("dblclick", e => {
+  if (!vstate.videoEl) return;
+  e.preventDefault();
+  vstate.splitPct = 50;
+  updateVideoSplit();
+});
+
+const isMobile = () => window.matchMedia ? window.matchMedia("(max-width:960px)").matches : window.innerWidth <= 960;
+
+const sheet = document.getElementById("sheet");
+
+const sheetGrab = document.getElementById("sheetGrab");
+
+const chipStrip = document.getElementById("chipStrip");
+
+const quickRange = document.getElementById("quickRange");
+
+const quickLabel = document.getElementById("quickLabel");
+
+const quickVal = document.getElementById("quickVal");
+
+const CHIPS = [ {
+  id: "dpLow",
+  label: "Black"
+}, {
+  id: "dpHigh",
+  label: "White"
+}, {
+  id: "redAdd",
+  label: "Red recovery"
+}, {
+  id: "redBlendOriginal",
+  label: "Blend roșu"
+}, {
+  id: "redGainCap",
+  label: "Cap roșu"
+}, {
+  id: "redCurve",
+  label: "Curbă roșu"
+}, {
+  id: "redCurveMid",
+  label: "Mijloc curbă"
+}, {
+  id: "clarity",
+  label: "Clarity"
+}, {
+  id: "temperature",
+  label: "Temp"
+}, {
+  id: "sat",
+  label: "Saturație"
+}, {
+  id: "exposure",
+  label: "Expunere"
+}, {
+  id: "contrast",
+  label: "Contrast"
+} ];
+
+let activeChip = CHIPS[0].id;
+
+function buildChips() {
+  chipStrip.innerHTML = "";
+  CHIPS.forEach(c => {
+    if (!document.getElementById(c.id)) return;
+    const b = document.createElement("button");
+    b.className = "ctl-chip" + (c.id === activeChip ? " active" : "");
+    b.textContent = c.label;
+    b.dataset.id = c.id;
+    b.addEventListener("click", () => selectChip(c.id));
+    chipStrip.appendChild(b);
+  });
+  const more = document.createElement("button");
+  more.className = "ctl-chip";
+  more.textContent = "⋯ toate";
+  more.addEventListener("click", () => setSheet(sheet.classList.contains("full") ? "collapsed" : "full"));
+  chipStrip.appendChild(more);
+}
+
+function selectChip(id) {
+  activeChip = id;
+  chipStrip.querySelectorAll(".ctl-chip").forEach(el => {
+    el.classList.toggle("active", el.dataset.id === id);
+  });
+  syncQuickFromSource();
+}
+
+function syncQuickFromSource() {
+  const src = document.getElementById(activeChip);
+  if (!src) return;
+  quickRange.min = src.min;
+  quickRange.max = src.max;
+  quickRange.step = src.step;
+  quickRange.value = src.value;
+  const meta = CHIPS.find(c => c.id === activeChip);
+  quickLabel.textContent = meta ? meta.label : activeChip;
+  quickVal.textContent = formatters[activeChip] ? formatters[activeChip](src.value) : src.value;
+}
+
+quickRange.addEventListener("input", () => {
+  const src = document.getElementById(activeChip);
+  if (!src) return;
+  src.value = quickRange.value;
+  quickVal.textContent = formatters[activeChip] ? formatters[activeChip](src.value) : src.value;
+  src.dispatchEvent(new Event("input", {
+    bubbles: true
+  }));
+});
+
+rangeIds.forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener("input", () => {
+    if (id === activeChip) syncQuickFromSource();
+  });
+});
+
+function setSheet(state) {
+  sheet.classList.remove("collapsed", "half", "full");
+  sheet.classList.add(state);
+}
+
+setSheet("collapsed");
+
+let sheetDrag = null;
+
+sheetGrab.addEventListener("pointerdown", e => {
+  if (!isMobile()) return;
+  sheetGrab.setPointerCapture(e.pointerId);
+  sheetDrag = {
+    startY: e.clientY,
+    startH: sheet.getBoundingClientRect().height
+  };
+  sheet.style.transition = "none";
+});
+
+sheetGrab.addEventListener("pointermove", e => {
+  if (!sheetDrag) return;
+  const dy = sheetDrag.startY - e.clientY;
+  const h = Math.max(80, Math.min(window.innerHeight * .9, sheetDrag.startH + dy));
+  sheet.style.height = h + "px";
+});
+
+[ "pointerup", "pointercancel" ].forEach(ev => sheetGrab.addEventListener(ev, () => {
+  if (!sheetDrag) return;
+  const h = sheet.getBoundingClientRect().height;
+  const vh = window.innerHeight;
+  sheet.style.transition = "";
+  sheet.style.height = "";
+  const collapsed = 138, half = vh * .52, full = vh * .88;
+  const d = [ [ Math.abs(h - collapsed), "collapsed" ], [ Math.abs(h - half), "half" ], [ Math.abs(h - full), "full" ] ];
+  d.sort((a, b) => a[0] - b[0]);
+  setSheet(d[0][1]);
+  sheetDrag = null;
+}));
+
+sheetGrab.addEventListener("click", () => {
+  if (!isMobile()) return;
+  if (sheet.classList.contains("collapsed")) setSheet("half"); else if (sheet.classList.contains("half")) setSheet("full"); else setSheet("collapsed");
+});
+
+buildChips();
+
+syncQuickFromSource();
+
+function syncSheetMetrics() {
+  if (!isMobile()) return;
+  const quickSlider = document.getElementById("quickSlider");
+  const h = sheetGrab.offsetHeight + chipStrip.offsetHeight + quickSlider.offsetHeight;
+  if (h > 0) document.documentElement.style.setProperty("--sheet-collapsed", Math.round(h) + "px");
+}
+
+syncSheetMetrics();
+
+window.addEventListener("resize", syncSheetMetrics);
+
+window.addEventListener("orientationchange", () => setTimeout(syncSheetMetrics, 250));
+
+const pointers = new Map;
+
+let pinch = null;
+
+function pinchDistance() {
+  const p = [ ...pointers.values() ];
+  return Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+}
+
+function pinchMidpoint() {
+  const p = [ ...pointers.values() ];
+  const rect = els.viewport.getBoundingClientRect();
+  return {
+    x: (p[0].x + p[1].x) / 2 - rect.left,
+    y: (p[0].y + p[1].y) / 2 - rect.top
+  };
+}
+
+els.viewport.addEventListener("pointerdown", e => {
+  if (!state.activeId) return;
+  pointers.set(e.pointerId, {
+    x: e.clientX,
+    y: e.clientY
+  });
+  if (pointers.size === 2) {
+    pinch = {
+      dist: pinchDistance(),
+      zoom: state.zoom,
+      mid: pinchMidpoint(),
+      panX: state.panX,
+      panY: state.panY
+    };
+    panning = false;
+    dragging = false;
+    e.stopPropagation();
+  }
+}, true);
+
+els.viewport.addEventListener("pointermove", e => {
+  if (!pointers.has(e.pointerId)) return;
+  pointers.set(e.pointerId, {
+    x: e.clientX,
+    y: e.clientY
+  });
+  if (pointers.size === 2 && pinch) {
+    e.preventDefault();
+    e.stopPropagation();
+    const newDist = pinchDistance();
+    if (pinch.dist <= 0) return;
+    const scale = newDist / pinch.dist;
+    const newZoom = Math.min(6, Math.max(1, pinch.zoom * scale));
+    const ratio = newZoom / pinch.zoom;
+    state.panX = pinch.mid.x - (pinch.mid.x - pinch.panX) * ratio;
+    state.panY = pinch.mid.y - (pinch.mid.y - pinch.panY) * ratio;
+    state.zoom = newZoom;
+    if (state.zoom === 1) {
+      state.panX = 0;
+      state.panY = 0;
+    }
+    applyTransform();
+  }
+}, true);
+
+[ "pointerup", "pointercancel", "pointerleave" ].forEach(ev => {
+  els.viewport.addEventListener(ev, e => {
+    pointers.delete(e.pointerId);
+    if (pointers.size < 2) pinch = null;
+  }, true);
+});
+
+let lastTap = 0;
+
+els.viewport.addEventListener("pointerup", e => {
+  if (!state.activeId || e.pointerType === "mouse") return;
+  const now = Date.now();
+  if (now - lastTap < 300 && pointers.size === 0) {
+    resetView();
+    lastTap = 0;
+  } else lastTap = now;
+});
+
+const _setActive = setActive;
+
+setActive = function(id) {
+  _setActive(id);
+  const rec = state.images.find(i => i.id === id);
+  if (rec && !isMobile()) {
+    els.viewport.style.aspectRatio = rec.fullImg.width + "/" + rec.fullImg.height;
+    els.viewport.style.maxHeight = "calc(100vh - 220px)";
+  }
+  updateSplit();
+};
+
+window.addEventListener("resize", () => {
+  if (isMobile()) {
+    els.viewport.style.aspectRatio = "";
+    els.viewport.style.maxHeight = "";
+  } else if (state.activeId) {
+    const rec = state.images.find(i => i.id === state.activeId);
+    if (rec) {
+      els.viewport.style.aspectRatio = rec.fullImg.width + "/" + rec.fullImg.height;
+      els.viewport.style.maxHeight = "calc(100vh - 220px)";
+    }
+  }
+  applyTransform();
+});
+
+if (typeof ResizeObserver === "function") {
+  new ResizeObserver(() => {
+    if (state.activeId) applyTransform();
+  }).observe(els.viewport);
+}
+
+function seekToWithTimeout(v, time, timeoutMs) {
+  return new Promise(resolve => {
+    if (Math.abs(v.currentTime - time) < .05) {
+      resolve();
+      return;
+    }
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      v.removeEventListener("seeked", finish);
+      clearTimeout(timer);
+      resolve();
+    };
+    v.addEventListener("seeked", finish);
+    const timer = setTimeout(finish, timeoutMs);
+    v.currentTime = time;
+  });
+}
+
+vEls.exportBtn.addEventListener("click", async () => {
+  const v = vstate.videoEl;
+  if (!v) {
+    setStatus("Încarcă un clip mai întâi.");
+    return;
+  }
+  if (vstate.exporting) return;
+  vstate.exporting = true;
+  pauseVideo();
+  let outCanvas = null;
+  try {
+    if (typeof MediaRecorder === "undefined") {
+      throw new Error("acest browser nu suportă MediaRecorder (nu se poate exporta video)");
+    }
+    if (typeof HTMLCanvasElement.prototype.captureStream !== "function") {
+      throw new Error("acest browser nu suportă canvas.captureStream (nu se poate exporta video)");
+    }
+    const mimeCandidates = [ "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm" ];
+    const mimeType = mimeCandidates.find(m => MediaRecorder.isTypeSupported(m));
+    if (!mimeType) {
+      throw new Error("niciun format video (webm) nu e suportat de acest browser");
+    }
+    outCanvas = document.createElement("canvas");
+    outCanvas.width = v.videoWidth;
+    outCanvas.height = v.videoHeight;
+    outCanvas.style.cssText = "position:fixed;left:-99999px;top:0;";
+    document.body.appendChild(outCanvas);
+    const outCtx = outCanvas.getContext("2d", {
+      willReadFrequently: true
+    });
+    const canvasStream = outCanvas.captureStream(30);
+    let combinedStream = canvasStream;
+    try {
+      const audioStream = v.captureStream ? v.captureStream() : null;
+      const audioTracks = audioStream ? audioStream.getAudioTracks() : [];
+      if (audioTracks.length) {
+        combinedStream = new MediaStream([ ...canvasStream.getVideoTracks(), ...audioTracks ]);
+      }
+    } catch (e) {}
+    const chunks = [];
+    const recorder = new MediaRecorder(combinedStream, {
+      mimeType: mimeType,
+      videoBitsPerSecond: 8e6
+    });
+    recorder.ondataavailable = e => {
+      if (e.data.size) chunks.push(e.data);
+    };
+    let recorderError = null;
+    recorder.onerror = e => {
+      recorderError = e.error || new Error("MediaRecorder error");
+    };
+    vEls.exportProgress.style.display = "flex";
+    vEls.exportProgressLabel.textContent = "0%";
+    const finished = new Promise(resolve => {
+      recorder.onstop = resolve;
+    });
+    await seekToWithTimeout(v, 0, 1500);
+    recorder.start(250);
+    v.play();
+    let exportError = null;
+    function exportLoop() {
+      if (recorderError) {
+        exportError = recorderError;
+        recorder.stop();
+        return;
+      }
+      if (v.ended || v.paused && v.currentTime >= v.duration - .05) {
+        recorder.stop();
+        return;
+      }
+      try {
+        const now = performance.now();
+        if (now - vstate.lastRecalibAt > vstate.RECALIB_EVERY_MS) recalibrate(false);
+        const stats = getCurrentSmoothedStats();
+        const params = getParams();
+        outCtx.drawImage(v, 0, 0, outCanvas.width, outCanvas.height);
+        const srcData = outCtx.getImageData(0, 0, outCanvas.width, outCanvas.height);
+        const result = runClearUW(srcData, params, params.method === "clearuw" ? stats : null);
+        outCtx.putImageData(result.imageData, 0, 0);
+        vEls.exportProgressLabel.textContent = Math.round(v.currentTime / v.duration * 100) + "%";
+        requestAnimationFrame(exportLoop);
+      } catch (err) {
+        exportError = err;
+        recorder.stop();
+      }
+    }
+    requestAnimationFrame(exportLoop);
+    await finished;
+    if (exportError) throw exportError;
+    if (chunks.length === 0) {
+      throw new Error("nicio dată video înregistrată (recorder a produs 0 cadre)");
+    }
+    const blob = new Blob(chunks, {
+      type: "video/webm"
+    });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = vstate.fileName.replace(/\.[^.]+$/, "") + "_clearuw.webm";
+    a.click();
+    setStatus("Video exportat: " + a.download);
+  } catch (err) {
+    vEls.exportProgressLabel.textContent = "eroare";
+    setStatus("Exportul a eșuat: " + err.message);
+  } finally {
+    if (outCanvas && outCanvas.parentNode) document.body.removeChild(outCanvas);
+    vEls.exportProgress.style.display = "none";
+    vstate.exporting = false;
+  }
+});</script>
+</body>
+</html>
